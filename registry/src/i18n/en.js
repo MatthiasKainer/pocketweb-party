@@ -215,7 +215,7 @@ export default {
  "shell.madeWithRules":"Made with PocketWeb: how it works and the rules",
  "shell.main":"Main",
  "shell.skip":"Skip to content",
- "shell.whoRuns":"Who runs it",
+ "shell.whoRuns":"Who runs it (Impressum)",
  "shell.code":"Source code on GitHub",
  "sign.button":"Sign with the PocketWeb app",
  "sign.need":"<b>To write a note you need a PocketWeb site of your own.</b> Without one, this is what you can do:",

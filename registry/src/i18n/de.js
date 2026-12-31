@@ -316,7 +316,7 @@ export default {
  "shell.madeWithRules":"Gemacht mit PocketWeb: Funktionsweise und Regeln",
  "shell.main":"Hauptmenü",
  "shell.skip":"Zum Inhalt springen",
- "shell.whoRuns":"Wer dahintersteckt",
+ "shell.whoRuns":"Wer dahintersteckt (Impressum)",
  "shell.code":"Quellcode auf GitHub",
  "sign.button":"Mit der PocketWeb-App eintragen",
  "sign.need":"<b>Für einen Eintrag brauchst du eine eigene Website mit PocketWeb.</b> Du hast noch keine? Das kannst du trotzdem tun:",

@@ -65,6 +65,6 @@ test('the rules page says who runs PocketWeb and what it costs, and every relay 
   const terms = await note('/terms');
   assert.match(terms, /id="who"[^]*Matthias Kainer Holding UG \(haftungsbeschränkt\)[^]*75015 Bretten[^]*HRB 755273/);
   assert.match(terms, /What it costs:<\/b> nothing for now/);
-  for (const path of ['/', '/terms']) assert.match(await note(path), /href="https:\/\/pocketweb\.party\/terms#who">Who runs it<\/a>/, path);
+  for (const path of ['/', '/terms']) assert.match(await note(path), /href="https:\/\/pocketweb\.party\/terms#who">Who runs it \(Impressum\)<\/a>/, path);
   assert.match(await note('/'), /test version, and it is free\./);
 });
