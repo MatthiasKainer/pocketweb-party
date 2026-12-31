@@ -16,6 +16,6 @@ class I18nStartTest {
             assertEquals("v.picker", I18n.words("en")("v.picker"))
         } finally { open.set(I18n, real) }
         assertNotEquals("v.picker", I18n.words("en")("v.picker"))
-        assertEquals("2 Fotos werden vorbereitet …", I18n.words("de")("v.preparingPhotos", "n" to 2))
+        assertEquals("Ich bereite 2 Fotos vor …", I18n.words("de")("v.preparingPhotos", "n" to 2))
     }
 }

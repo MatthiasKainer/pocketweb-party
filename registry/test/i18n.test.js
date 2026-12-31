@@ -89,7 +89,7 @@ test('the pages that stand in for a site speak the site’s language, whatever t
   assert.match(away, /Fensterputzer Tom ist gerade nicht da/);
   assert.match(away, /vor 3 Stunden/);
   assert.match(away, />Anklopfen</);
-  assert.match(away, /Um Rückruf bitten/);
+  assert.match(away, /Rückruf anfragen/);
   assert.ok(!/[?&]lang=/.test(away), 'no language switch on a site’s page');
   const off = await awayPage({ seen: now, id, card, status: { down: true } }, now).text();
   assert.match(off, /vorerst offline/);

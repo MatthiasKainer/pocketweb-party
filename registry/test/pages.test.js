@@ -40,7 +40,7 @@ test('away and offline forms use the owner\'s name for the request and their dat
     assert.ok(html.includes('<input type="hidden" name="kind" value="Ask for a visit">'));
     // The front door: the sign and the name, and one line in place of the menu, in the site's language.
     assert.ok(html.includes('<p class="brand"><span aria-hidden="true">⚡</span> Dario</p>'));
-    assert.ok(html.includes(lang === 'de' ? 'Die Seiten sind wieder da, wenn Dario zurück ist.' : 'The pages are back when Dario is back.'));
+    assert.ok(html.includes(lang === 'de' ? 'Sobald Dario zurück ist, siehst du hier wieder die Website.' : 'The pages are back when Dario is back.'));
   }
   // An older card (no labels, no sign) keeps the plain words.
   const old = await awayPage({ seen: Date.now(), knock: true, id, card: { title: 'Dario', form: '/', ask: 'Ask for a visit', date: true } }).text();

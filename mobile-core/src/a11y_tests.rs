@@ -176,7 +176,7 @@ fn a_german_site_gets_the_engine_words_in_german_and_an_english_site_keeps_them_
     let gb = fs::read_to_string(root.join("site/pages/guestbook.html")).unwrap();
     assert!(gb.contains("Ins Gästebuch schreiben") && gb.contains("14.\u{a0}November 2023"));
     let discover = fs::read_to_string(root.join("site/discover.html")).unwrap();
-    assert!(discover.contains("Mehr entdecken als diese Website") && discover.contains("aria-current=\"page\">Entdecken</a>"));
+    assert!(discover.contains("Hier gibt es noch mehr zu entdecken") && discover.contains("aria-current=\"page\">Entdecken</a>"));
     for (file, html) in html_files(&root) { assert_accessible(&file, &html); }
     fs::remove_dir_all(root).unwrap();
     // The same plan without a language: English, as before.

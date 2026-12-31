@@ -1,6 +1,6 @@
 name: Deploy relay
 # Started by hand, from main only: tests the relay, then puts it live at pocketweb.party for every site at once.
-# Secret: CLOUDFLARE_API_TOKEN, a token that may edit Workers scripts, Workers routes and D1 of the pocketweb.party account.
+# Secrets: CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, a token that may edit Workers scripts, Workers routes and D1 of the pocketweb.party account.
 # Back to an earlier version: npx wrangler rollback --config party.wrangler.toml (in registry/).
 on:
   workflow_dispatch:
@@ -28,6 +28,7 @@ jobs:
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "The secret CLOUDFLARE_API_TOKEN is missing" >&2; exit 1; }
           npm run deploy:party

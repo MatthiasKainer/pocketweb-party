@@ -3778,7 +3778,7 @@ mod tests {
           {"slug":"preise","title":"Preise","heading":"Preise","intro":"Ab 80 Euro.","sections":[]}]}"##;
         run(p, "save", plan).unwrap();
         let page = fs::read_to_string(path.join("site/404.html")).unwrap();
-        assert!(page.contains("lang=\"de\"") && page.contains("Nicht gefunden") && page.contains("/pages/preise.html") && page.contains("href=\"/\">Zurück zum Anfang"));
+        assert!(page.contains("lang=\"de\"") && page.contains("Nicht gefunden") && page.contains("/pages/preise.html") && page.contains("href=\"/\">Zurück zur Startseite"));
         assert!(path.join("site/pages/404.css").is_file());
         fs::remove_dir_all(path).unwrap();
     }
