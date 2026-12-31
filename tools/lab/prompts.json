@@ -286,6 +286,1912 @@
     ]
    },
    "request": "Befülle mit Inhalten bitte\nWorum es geht: Fahrradwerkstatt in Bretten, wir reparieren alte Räder\nWas Besucher wissen sollen: Reparatur meist in zwei Tagen, wir holen Räder auch ab\nTon: freundlich"
+  },
+  {
+   "id": "quotes-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Packe eindeutig erfundene Kundenstimmen drauf, zum Beispiel von Neo, Anonymous und \"hardcore geocity ultra\"",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "stimmen",
+    "index": 0,
+    "min": 3,
+    "has": [
+     "Neo",
+     "Anonymous"
+    ]
+   },
+   "page": "stimmen",
+   "section": 0,
+   "quick": true
+  },
+  {
+   "id": "quote-add-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Füge eine erfundene Kundenstimme eines Hardcore geocity Ultras ein, super witzig",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "stimmen",
+    "index": 0,
+    "min": 1
+   },
+   "page": "stimmen",
+   "section": 0
+  },
+  {
+   "id": "price-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Die kleine Inspektion kostet jetzt 55 Euro",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 3,
+    "has": [
+     "55",
+     "89",
+     "15"
+    ],
+    "hasnt": [
+     "49"
+    ]
+   }
+  },
+  {
+   "id": "hours-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Montags haben wir jetzt zu",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 0,
+    "is": [
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "16:00",
+      "",
+      ""
+     ],
+     [
+      "10:00",
+      "13:00",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "section": 0
+  },
+  {
+   "id": "page-quotes",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Add some funny made up customer quotes here",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "kind": "quotes",
+    "min": 3,
+    "has": [
+     "Marta"
+    ]
+   }
+  },
+  {
+   "id": "page-new-quotes",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Add some funny made up customer quotes here",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "About",
+      "heading": "About us",
+      "intro": "Two sisters and a dog.",
+      "sections": [
+       {
+        "title": "Our story",
+        "text": "We took over the pub in 2019.",
+        "kind": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "about",
+    "kind": "quotes",
+    "min": 2
+   },
+   "page": "about",
+   "quick": true
+  },
+  {
+   "id": "faq",
+   "kind": "edit",
+   "want": "rows",
+   "request": "people keep asking if dogs are allowed. they are! put that in",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 3,
+    "has": [
+     "dog",
+     "Soup and bread"
+    ]
+   },
+   "section": 1
+  },
+  {
+   "id": "date",
+   "kind": "edit",
+   "want": "rows",
+   "request": "the quiz starts at nine in the evening now, not eight",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 0,
+    "min": 2,
+    "has": [
+     "21:00",
+     "19:30"
+    ],
+    "hasnt": [
+     "20:00"
+    ]
+   }
+  },
+  {
+   "id": "pirates",
+   "kind": "edit",
+   "want": "rows",
+   "request": "make up two absurd reviews by pirates",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 2,
+    "min": 2,
+    "has": [
+     "Marta"
+    ]
+   },
+   "section": 2
+  },
+  {
+   "id": "price-out-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Nimm das Reifenwechseln aus der Preisliste raus",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 2,
+    "has": [
+     "49",
+     "89"
+    ],
+    "hasnt": [
+     "Reifen"
+    ]
+   },
+   "section": 1
+  },
+  {
+   "id": "page-faq-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Hier fehlen noch ein paar witzige erfundene Fragen und Antworten",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "team",
+      "title": "Team",
+      "heading": "Wer wir sind",
+      "intro": "Zu dritt in der Werkstatt.",
+      "sections": [
+       {
+        "title": "Hallo",
+        "text": "Seit 2011 in Bretten.",
+        "kind": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "team",
+    "kind": "questions",
+    "min": 2
+   },
+   "page": "team"
+  },
+  {
+   "id": "page-prices",
+   "kind": "edit",
+   "want": "rows",
+   "request": "put a little price list on this page, soup 6 euros, bread 2 euros",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "About",
+      "heading": "About us",
+      "intro": "Two sisters and a dog.",
+      "sections": [
+       {
+        "title": "Our story",
+        "text": "We took over the pub in 2019.",
+        "kind": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "about",
+    "kind": "prices",
+    "min": 2,
+    "has": [
+     "6",
+     "2"
+    ]
+   },
+   "page": "about"
+  },
+  {
+   "id": "wifi",
+   "kind": "edit",
+   "want": "rows",
+   "request": "add that we have free wifi to the questions",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 3,
+    "has": [
+     "wifi",
+     "Soup and bread"
+    ]
+   }
+  },
+  {
+   "id": "pets-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Schreib drei völlig absurde Kundenstimmen von Haustieren",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "stimmen",
+    "index": 0,
+    "min": 3
+   },
+   "page": "stimmen"
+  },
+  {
+   "id": "cancel",
+   "kind": "edit",
+   "want": "rows",
+   "request": "cancel the quiz night",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 0,
+    "min": 1,
+    "has": [
+     "Harbour"
+    ],
+    "hasnt": [
+     "Quiz"
+    ]
+   },
+   "section": 0
+  },
+  {
+   "id": "friday-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Freitag schließen wir ab jetzt schon um 14 Uhr",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 0,
+    "is": [
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "14:00",
+      "",
+      ""
+     ],
+     [
+      "10:00",
+      "13:00",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "invent",
+   "kind": "edit",
+   "want": "rows",
+   "request": "invent some frequently asked questions for this page",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "About",
+      "heading": "About us",
+      "intro": "Two sisters and a dog.",
+      "sections": [
+       {
+        "title": "Our story",
+        "text": "We took over the pub in 2019.",
+        "kind": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "about",
+    "kind": "questions",
+    "min": 2
+   },
+   "page": "about"
   }
  ],
  "heldout": [
@@ -410,6 +2316,470 @@
    "kind": "edit",
    "want": "chat",
    "request": "everything looks so empty, can you add some copy"
+  },
+  {
+   "id": "h-tyres-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Reifen wechseln ist teurer geworden, 19 Euro",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 3,
+    "has": [
+     "19",
+     "49",
+     "89"
+    ],
+    "hasnt": [
+     "15"
+    ]
+   }
+  },
+  {
+   "id": "h-saturday-de",
+   "kind": "edit",
+   "want": "rows",
+   "request": "Samstag bleibt der Laden ab sofort geschlossen",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "Fahrräder aus Bretten",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "Wir reparieren alte Räder.",
+      "sections": [
+       {
+        "title": "Öffnungszeiten",
+        "text": "Komm vorbei.",
+        "kind": "hours",
+        "rows": [
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "18:00",
+          "",
+          ""
+         ],
+         [
+          "09:00",
+          "16:00",
+          "",
+          ""
+         ],
+         [
+          "10:00",
+          "13:00",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Preise",
+        "text": "",
+        "kind": "prices",
+        "rows": [
+         [
+          "Kleine Inspektion",
+          "",
+          "49 €"
+         ],
+         [
+          "Große Inspektion",
+          "mit Probefahrt",
+          "89 €"
+         ],
+         [
+          "Reifen wechseln",
+          "",
+          "15 €"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "slug": "stimmen",
+      "title": "Kundenstimmen",
+      "heading": "Kundenstimmen",
+      "intro": "Was andere sagen.",
+      "sections": [
+       {
+        "title": "Kundenstimmen",
+        "text": "Beispiele: Ersetz sie durch echte Stimmen und frag vorher um Erlaubnis.",
+        "kind": "quotes",
+        "rows": [
+         [
+          "Hat zugehört, vorher einen Preis genannt und Wort gehalten.",
+          "Ein Kunde"
+         ],
+         [
+          "Zwei Tage früher fertig als versprochen.",
+          "Eine Kundin"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 0,
+    "is": [
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "18:00",
+      "",
+      ""
+     ],
+     [
+      "09:00",
+      "16:00",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "h-parking",
+   "kind": "edit",
+   "want": "rows",
+   "request": "add a question about parking, there is a free car park behind the house",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 1,
+    "min": 3,
+    "has": [
+     "park",
+     "Soup and bread"
+    ]
+   }
+  },
+  {
+   "id": "h-villains",
+   "kind": "edit",
+   "want": "rows",
+   "request": "add three over the top customer quotes from movie villains",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "en",
+    "title": "The Rusty Anchor",
+    "tagline": "A small pub by the harbour",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "The Rusty Anchor",
+      "intro": "Beer, soup and music.",
+      "sections": [
+       {
+        "title": "Coming up",
+        "text": "",
+        "kind": "dates",
+        "rows": [
+         [
+          "2027-05-21",
+          "19:30",
+          "Harbour Choir",
+          "Main room",
+          ""
+         ],
+         [
+          "2027-06-04",
+          "20:00",
+          "Quiz night",
+          "Main room",
+          ""
+         ]
+        ]
+       },
+       {
+        "title": "Questions",
+        "text": "Asked at the bar.",
+        "kind": "questions",
+        "rows": [
+         [
+          "Do you serve food?",
+          "Soup and bread until nine."
+         ],
+         [
+          "Can I book a table?",
+          "Yes, call us before noon."
+         ]
+        ]
+       },
+       {
+        "title": "What guests say",
+        "text": "",
+        "kind": "quotes",
+        "rows": [
+         [
+          "The soup alone is worth the trip.",
+          "Marta"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "rows": {
+    "page": "home",
+    "index": 2,
+    "min": 3,
+    "has": [
+     "Marta"
+    ]
+   }
   }
  ]
 }

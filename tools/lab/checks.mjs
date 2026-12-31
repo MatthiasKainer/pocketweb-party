@@ -29,6 +29,16 @@ export function check(p, r, before) {
     const hits = list => words.filter(w => list.includes(w)).length;
     if (p.lang === 'de' && hits(['the', 'and', 'our', 'your', 'with', 'for', 'we', 'you']) >= hits(['der', 'die', 'das', 'und', 'wir', 'dein', 'deine', 'mit', 'für', 'dir', 'ist'])) bad.push('Not in German: ' + page.slug);
   });
+  if (p.want === 'rows') {
+    // The entries of a list are what was asked for: they changed as wished, and the wish itself was not written onto the page.
+    const at = q => q.pages.find(g => g.slug === p.rows.page)?.sections?.find((s, i) => p.rows.kind ? s.kind === p.rows.kind : i === p.rows.index), now = at(plan), old = at(before), all = JSON.stringify(now?.rows || []);
+    if (JSON.stringify(now?.rows || []) === JSON.stringify(old?.rows || [])) bad.push('The entries did not change');
+    if ((now?.rows || []).length < (p.rows.min || 0)) bad.push('Too few entries: ' + (now?.rows || []).length);
+    for (const h of p.rows.has || []) if (!all.toLowerCase().includes(h.toLowerCase())) bad.push('Missing entry: ' + h);
+    for (const h of p.rows.hasnt || []) if (all.includes(h)) bad.push('Still there: ' + h);
+    if (p.rows.is && all !== JSON.stringify(p.rows.is)) bad.push('Other entries: ' + all);
+    if (now && old && now.text !== old.text && now.text) bad.push('The note above the list was rewritten: ' + now.text.slice(0, 80));
+  }
   if (p.has) { const all = JSON.stringify(plan); for (const h of p.has) if (!all.includes(h)) bad.push('Missing: ' + h); }
   return bad;
 }

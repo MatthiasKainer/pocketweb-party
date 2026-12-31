@@ -303,27 +303,35 @@ Request: $instruction
   if(value.codePointCount(0,value.length)>limit)throw IllegalArgumentException("AI rewrite exceeded the $limit character limit.")
   return value
  }
- /** Extract complete, balanced JSON. Truncation errors NEVER include source text. */
+ /**
+  * Extract complete JSON. A small model miscounts brackets: one too many is left out, a list closed too late is closed. An answer
+  * that just ends is never completed. Errors NEVER include source text.
+  */
  fun extractObject(output:String):JSONObject {
   if(output.length>60000)throw IllegalArgumentException("AI output too long.")
-  var start=-1;var depth=0;var quoted=false;var escaped=false
-  for(i in output.indices){
-   val ch=output[i]
-   if(start<0){if(ch=='{'){start=i;depth=1};continue}
+  val open=ArrayDeque<Char>();val out=StringBuilder();var quoted=false;var escaped=false
+  for(ch in output){
+   if(open.isEmpty()&&ch!='{')continue
    if(quoted){
+    out.append(ch)
     if(escaped)escaped=false
     else if(ch=='\\')escaped=true
     else if(ch=='"')quoted=false
     continue
    }
-   if(ch=='"'){quoted=true;continue}
-   if(ch=='{')depth++
-   if(ch=='}'){
-    depth--
-    if(depth==0){
-     try{return JSONObject(output.substring(start,i+1))}
-     catch(_:Exception){throw IllegalArgumentException("AI returned malformed JSON. Try a shorter change.")}
+   when(ch){
+    '"'->{quoted=true;out.append(ch)}
+    '{','['->{open.addLast(ch);out.append(ch)}
+    ']'->if(open.last()=='['){open.removeLast();out.append(ch)}
+    '}'->{
+     while(open.last()=='['){open.removeLast();out.append(']')}
+     open.removeLast();out.append(ch)
+     if(open.isEmpty()){
+      try{return JSONObject(out.toString())}
+      catch(_:Exception){throw IllegalArgumentException("AI returned malformed JSON. Try a shorter change.")}
+     }
     }
+    else->out.append(ch)
    }
   }
   throw IllegalArgumentException("AI response was incomplete. Try a shorter change.")

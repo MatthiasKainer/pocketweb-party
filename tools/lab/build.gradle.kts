@@ -6,7 +6,7 @@ kotlin {
     sourceSets["main"].kotlin {
         srcDir("src")
         srcDir(app)
-        include("Lab.kt", "AgentContext.kt", "AiEditPlanner.kt", "DirectEdits.kt", "EditAgent.kt", "LookWriter.kt", "PocketWebContext.kt",
+        include("Lab.kt", "AgentContext.kt", "AiEditPlanner.kt", "DirectEdits.kt", "EditAgent.kt", "LookWriter.kt","ListRows.kt", "PocketWebContext.kt",
             "SiteAgent.kt", "SiteCreationWriter.kt", "SitePalettes.kt", "ToolEditPlanner.kt")
     }
 }

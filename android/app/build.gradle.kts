@@ -23,8 +23,8 @@ android {
         applicationId = "dev.pocketweb.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.10.1"
+        versionCode = 15
+        versionName = "0.10.2"
         // The app's own native code is built for arm64 only; keep other ABIs of dependencies out.
         ndk { abiFilters += "arm64-v8a" }
     }

@@ -20,7 +20,8 @@ tools!{
     SetText => "set_text" {target:String,value:String},
     ReplaceText => "replace_text" {target:String,from:String,to:String},
     SetPalette => "set_palette" {scope:String,background:String,#[serde(default)] foreground:Option<String>,#[serde(default)] accent:Option<String>,#[serde(default)] card:Option<String>,#[serde(default,alias="soft")] secondary:Option<String>},
-    AddSection => "add_section" {page:String,#[serde(default)] index:Option<usize>,#[serde(default)] title:Option<String>,#[serde(default)] text:Option<String>,#[serde(default)] kind:Option<String>},
+    SetRows => "set_rows" {page:String,index:usize,rows:Vec<Vec<String>>},
+    AddSection => "add_section" {page:String,#[serde(default)] index:Option<usize>,#[serde(default)] title:Option<String>,#[serde(default)] text:Option<String>,#[serde(default)] kind:Option<String>,#[serde(default)] rows:Vec<Vec<String>>},
     SetDesign => "set_design" {scope:String,token:String,value:Value},
     SetStyles => "set_styles" {scope:String,styles:design::Styles},
     SetTheme => "set_theme" {theme:String},
@@ -271,19 +272,28 @@ fn apply(plan:&mut SitePlan,tool:EditTool)->Result<(),String>{
             if kind=="section"{return Err("Use card.background for a single section.".into())}
             palette(styles,kind,background,foreground,accent,card,secondary)?;
         }
-        EditTool::AddSection{page,index,title,text,kind}=>{
-            let p=page_mut(plan,&page)?;
+        EditTool::SetRows{page,index,rows}=>{
+            let section=page_mut(plan,&page)?.sections.get_mut(index).ok_or("Unknown section")?;
+            section.rows=super::check_rows(&section.kind,&rows)?;
+        }
+        EditTool::AddSection{page,index,title,text,kind,rows}=>{
             let kind=kind.unwrap_or_else(||"text".into());
+            // A list comes with its entries; its heading is the usual one when none is given.
+            let heading=super::kit_defaults(&kind,super::words(plan)).map(|(title,_)|title);
+            let list=heading.is_some();
+            if list&&rows.is_empty(){return Err(format!("A {kind} block needs its entries."))}
+            let rows=super::check_rows(&kind,&rows)?;
+            let p=page_mut(plan,&page)?;
             if kind=="collection"{
                 if p.parent.is_some()||p.sections.iter().any(|s|s.kind=="collection"){return Err("A navigation page can have one collection.".into())}
             }else if p.sections.iter().filter(|s|s.kind!="collection"&&!super::retro::is_toy(&s.kind)).count()>=5{return Err("Maximum five content sections per page".into())}
             let index=index.unwrap_or(p.sections.len());
             if index>p.sections.len(){return Err(format!("Invalid section insertion position {index}; page {page} has {} content sections. To reorder navigation use edit_menu_item.",p.sections.len()))}
-            if !matches!(kind.as_str(),"text"|"contact"|"collection"|"prose"){return Err("Use the media picker for media sections.".into())}
+            if !list&&!matches!(kind.as_str(),"text"|"contact"|"collection"|"prose"){return Err("Use the media picker for media sections.".into())}
             let section=Section{
-                title:title.unwrap_or_else(||if kind=="contact"{"Contact".into()}else{"New section".into()}),
-                text:text.unwrap_or_else(||if kind=="contact"{"Add your contact details.".into()}else{"Write your text here.".into()}),
-                kind,image:None,video:None,images:vec![],rows:vec![],styles:Default::default()
+                title:title.or(heading).unwrap_or_else(||if kind=="contact"{"Contact".into()}else{"New section".into()}),
+                text:text.unwrap_or_else(||if list{String::new()}else if kind=="contact"{"Add your contact details.".into()}else{"Write your text here.".into()}),
+                kind,image:None,video:None,images:vec![],rows,styles:Default::default()
             };
             p.sections.insert(index,section);
         }
@@ -431,7 +441,7 @@ pub(super) fn create_content(root:&Path,draft:ContentDraft,commit:bool)->Result<
     apply(&mut plan,EditTool::SetText{target:format!("{slug}:intro"),value:intro})?;
     for slot in draft.sections{
         if slot.text.trim().is_empty(){continue}
-        apply(&mut plan,EditTool::AddSection{page:slug.clone(),index:None,title:Some(slot.title),text:Some(slot.text),kind:Some(if slot.kind.as_deref()==Some("prose"){"prose".into()}else{"text".into()})})?;
+        apply(&mut plan,EditTool::AddSection{page:slug.clone(),index:None,rows:vec![],title:Some(slot.title),text:Some(slot.text),kind:Some(if slot.kind.as_deref()==Some("prose"){"prose".into()}else{"text".into()})})?;
     }
     if !draft.source_images.is_empty(){
         let page=page_mut(&mut plan,&slug)?;
@@ -790,5 +800,20 @@ mod tests{
         super::super::run(r,"undo","{}").unwrap();
         assert_eq!(super::super::run(r,"plan","{}").unwrap()["plan"],before);
         fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn entries_of_a_list_change_as_a_whole_and_a_new_list_comes_with_its_entries(){
+        let root=std::env::temp_dir().join(format!("pocketweb-rows-{}",std::process::id()));let r=root.to_str().unwrap();
+        super::super::run(r,"save",r#"{"schema":"pocketweb.site.v2","title":"Pub","tagline":"","pages":[{"slug":"home","title":"Home","heading":"Pub","intro":"Beer.","sections":[{"title":"Prices","text":"All with bread.","kind":"prices","rows":[["Soup","","6 €"]]}]}]}"#).unwrap();
+        let calls=r#"[{"tool":"set_rows","page":"home","index":0,"rows":[["Soup","","7 €"],["Beer","","4 €"]]},{"tool":"add_section","page":"home","kind":"quotes","rows":[["Arr, fine soup.","A pirate"]]}]"#;
+        let plan=super::super::run(r,"tools_commit",calls).unwrap()["plan"].clone();
+        let sections=&plan["pages"][0]["sections"];
+        assert_eq!(sections[0]["rows"],json!([["Soup","","7 €"],["Beer","","4 €"]]));
+        assert_eq!((&sections[0]["text"],&sections[1]["kind"],&sections[1]["text"]),(&json!("All with bread."),&json!("quotes"),&json!("")));
+        assert!(!sections[1]["title"].as_str().unwrap().is_empty());
+        for bad in [r#"[{"tool":"add_section","page":"home","kind":"quotes"}]"#,r#"[{"tool":"set_rows","page":"home","index":0,"rows":[["","",""]]}]"#,r#"[{"tool":"add_section","page":"home","kind":"text","rows":[["a"]]}]"#]{
+            assert!(super::super::run(r,"tools_preview",bad).is_err(),"{bad}");
+        }
+        std::fs::remove_dir_all(root).unwrap();
     }
 }

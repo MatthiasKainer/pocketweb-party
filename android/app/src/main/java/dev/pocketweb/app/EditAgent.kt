@@ -12,6 +12,14 @@ internal object EditAgent {
  const val MAX_REPAIRS=2
 
  private data class Tool(val name:String,val help:String,val fill:Boolean=false)
+ /** With the names of a real list: a small model copies what an example says, also a word that only stands for another. */
+ private fun rowsHelp(section:String,kind:String):String{
+  val call="""{"tool":"set_rows","section":"$section","""
+  val entry=ListRows.sample(kind);val first=if(kind=="hours")"Monday" else "1"
+  val add=if(kind=="hours")"" else """$call"add":[$entry,$entry],"done":true} — add what the list does not say yet, to the block that has "rows". Or """
+  val closed=if(kind=="hours")"""$call"change":{"Sunday":"closed"},"done":true} — closed on that day. Or """ else ""
+  return add+"""$call"change":{"$first":$entry},"done":true} — change that entry: write all of it as it should be afterwards. A new entry goes into "add", not here. Or $closed$call"remove":["$first"],"done":true}. The other entries stay. Write every entry that was asked for, finished and in new words, never the request itself."""
+ }
  private val tools=listOf(
   Tool("edit_menu_item", """{"tool":"edit_menu_item","item":"m2","label":"About","position":"last","done":true} — rename and/or reorder a menu link in ONE call. Omit label or position for only one change. before/after needs anchor (another m ID). Never move a content section to reorder the menu."""),
   Tool("add_page", """{"tool":"add_page","name":"Blog","done":true} — add a navigation page with a unique URL; the app fills its content separately."""),
@@ -20,7 +28,8 @@ internal object EditAgent {
   Tool("edit_entry", """{"tool":"edit_entry","entry":"p5","collection":"p3","position":"first","done":true} — move an existing entry to a collection or reorder it in its collection. Omit collection to stay in the same one; before/after takes anchor (p ID of another entry). Preserve URL/content."""),
   Tool("set_text", """{"tool":"set_text","target":"t1","value":"New text","done":true} — replace one field, preserving other fields. Use inspect_page before rewriting truncated text.""",true),
   Tool("replace_text", """{"tool":"replace_text","target":"t1","from":"Old","to":"New","done":true} — replace a unique substring in a text field."""),
-  Tool("add_section", """{"tool":"add_section","page":"p1","title":"Heading","text":"Short text","kind":"text","done":true} — optional kind text/contact/collection/prose; optional position (default last), anchor s ID for before/after.""",true),
+  Tool("set_rows",rowsHelp("s2","questions")),
+  Tool("add_section", """{"tool":"add_section","page":"p1","title":"Heading","text":"Short text","kind":"text","done":true} — optional kind text/contact/collection/prose; optional position (default last), anchor s ID for before/after. For a list give "kind" and "add" instead of text: {"tool":"add_section","page":"p1","title":"Heading","kind":"questions","add":["""+ListRows.sample("questions")+","+ListRows.sample("questions")+"""],"done":true}. Kinds of list and their fields: """+ListRows.kinds()+""". If the page has a block of that kind, use set_rows on it.""",true),
   Tool("remove_section", """{"tool":"remove_section","section":"s1","done":true} — remove the identified section, not a menu item."""),
   Tool("relocate_section", """{"tool":"relocate_section","section":"s1","page":"p2","position":"last","done":true} — move section within/across pages; omit page for same page, set copy=true to duplicate instead. before/after takes anchor s ID on destination. Content, media and styles follow."""),
   Tool("set_section_kind", """{"tool":"set_section_kind","section":"s1","kind":"contact","done":true} — convert to text/contact/prose/collection/gallery, preserving text/media. Gallery requires photos; collection cannot contain or orphan another collection."""),
@@ -62,10 +71,12 @@ internal object EditAgent {
 
  class Catalog(plan:JSONObject,activePage:String,selectedSection:Int,private val fillPage:String?=null,identities:Identities=Identities(),inspected:Set<String> = emptySet(),context:JSONObject=JSONObject(),observations:Map<String,String> = emptyMap(),visionAvailable:Boolean=false){
   private val targets=linkedMapOf<String,String>()
+  private val values=mutableMapOf<String,String>()
   private val pages=linkedMapOf<String,String>()
   private val menu=linkedMapOf<String,String>()
   private val entries=linkedMapOf<String,String>()
   private val sections=linkedMapOf<String,Pair<String,Int>>()
+  private val lists=linkedMapOf<String,JSONObject>()
   private val sectionCounts=linkedMapOf<String,Int>()
   private val scopes=linkedMapOf("site" to "site")
   private val media=linkedMapOf<String,String>()
@@ -74,6 +85,7 @@ internal object EditAgent {
   private fun field(path:String,value:String):JSONObject{
    val id="t"+(targets.size+1)
    targets[id]=path
+   values[path]=value
    return JSONObject().put("id",id).put("value",value)
   }
   private fun asset(path:String,ids:Identities):String{
@@ -165,7 +177,11 @@ internal object EditAgent {
       .put("kind",section.optString("kind","text"))
       .put("title",field(slug+":section:"+i+":title",section.optString("title")))
       .put("text",field(slug+":section:"+i+":text",if(full)text else text.take(120)))
-     if(!full&&text.length>120)block.put("text_truncated",true)
+     if(full&&ListRows.isList(section.optString("kind"))){
+      lists[sectionId]=section
+      block.put("fields",ListRows.fields(section.getString("kind"))).put("rows",ListRows.view(section))
+     }
+     if(!full&&text.length>120){block.put("text_truncated",true);values.remove(slug+":section:"+i+":text")}
      section.optJSONObject("styles")?.let{block.put("styles",it)}
      val images=linkedSetOf<String>()
      (section.opt("image") as? String)?.takeIf{it.isNotBlank()}?.let{images.add(it)}
@@ -239,12 +255,31 @@ internal object EditAgent {
    require((p=="before"||p=="after")==call.has("anchor")){"Only before/after takes an anchor."}
    return p
   }
+  /** The list a request is most likely about: the selected one, else the first on the open page. */
+  fun list():Pair<String,String>?=(lists.entries.firstOrNull{it.key==state.optString("selected_section")}?:lists.entries.firstOrNull())?.let{it.key to it.value.getString("kind")}
+  /** One finished shape to copy, for a model that took the wrong tool. */
+  private fun rowsCall():String=list()!!.let{(section,kind)->
+   """{"tool":"set_rows","section":"$section","change":{"${if(kind=="hours")"Monday" else "1"}":${ListRows.sample(kind)}},"done":true}. Lists: """+lists.entries.joinToString(", "){it.key+" "+it.value.getString("kind")}+"."
+  }
+  fun listSelected()=state.optString("selected_section") in lists
+  /** The lists on the open page and the selected block, in one line for the question what a request is about. */
+  fun blocks():String{
+   val open=state.optString("visible_page");val pages=state.optJSONArray("pages")?:JSONArray()
+   val shown=(0 until pages.length()).map{pages.getJSONObject(it)}.firstOrNull{it.optString("id")==open}?:return ""
+   val page=shown.optJSONArray("sections")?:JSONArray()
+   val all=(0 until page.length()).map{page.getJSONObject(it)}
+   fun name(s:JSONObject)="\""+s.getJSONObject("title").getString("value").take(60)+"\" ("+s.getString("kind")+")"
+   val lists=all.filter{it.has("rows")}
+   val chosen=all.firstOrNull{it.optString("id")==state.optString("selected_section")}
+   return listOfNotNull("The open page is \""+shown.getJSONObject("navigation_title").getString("value").take(60)+"\".",lists.takeIf{it.isNotEmpty()}?.let{"Lists on it: "+it.joinToString(", ",transform=::name)+"."},
+    chosen?.let{"The person selected this block: "+name(it)+"."}).joinToString(" ")
+  }
   /** The site as a small window can hold it: what the chosen kinds of change address, the open page in full, the others by name. */
   fun brief(kinds:Set<String>):JSONObject{
    val out=JSONObject()
    for(key in listOf("visible_page","selected_section"))state.optString(key).takeIf{it.isNotEmpty()}?.let{out.put(key,it)}
    val open=state.optString("visible_page")
-   val text="words" in kinds
+   val text="words" in kinds||"lists" in kinds
    if(text)for(key in listOf("site_brand","site_tagline"))state.optJSONObject(key)?.let{out.put(key,it)}
    if("pages" in kinds){
     val menu=JSONArray();val all=state.optJSONArray("navigation_menu")?:JSONArray()
@@ -269,6 +304,7 @@ internal object EditAgent {
       val b=JSONObject().put("id",s.getString("id"))
       if(text&&here)b.put("title",s.getJSONObject("title")).put("text",s.getJSONObject("text")) else b.put("title",s.getJSONObject("title").getString("value"))
       s.optString("kind").takeIf{it.isNotEmpty()&&it!="text"}?.let{b.put("kind",it)}
+      if(here&&(text||"sections" in kinds))for(key in listOf("fields","rows"))s.opt(key)?.let{b.put(key,it)}
       if("sections" in kinds)for(key in listOf("images","video"))s.opt(key)?.let{b.put(key,it)}
       blocks.put(b)
      }
@@ -281,11 +317,20 @@ internal object EditAgent {
   fun menuIdForSlug(slug:String):String?=menu.entries.firstOrNull{it.value==slug}?.key
   fun pageIdForSlug(slug:String):String?=pages.entries.firstOrNull{it.value==slug}?.key
 
+  /** A new list with the heading of one that is on the page is that list: its new entries go there. */
+  private fun joined(call:JSONObject):JSONObject{
+   if(call.getString("tool")!="add_section")return call
+   val there=lists.entries.firstOrNull{(id,list)->list.optString("kind")==call.optString("kind")&&sections.getValue(id).first==pages[call.optString("page")]&&
+    list.optString("title").isNotBlank()&&list.optString("title").trim().equals(call.optString("title").trim(),true)}?:return call
+   return JSONObject().put("tool","set_rows").put("section",there.key).put("add",call.opt("add")?:call.opt("rows")).apply{if(call.has("done"))put("done",call.get("done"))}
+  }
   fun resolve(input:JSONObject):JSONObject{
-   val call=JSONObject(input.toString())
+   val call=joined(JSONObject(input.toString()))
    when(call.getString("tool")){
     "edit_menu_item"->{
      require(fillPage==null){"Menu edits are not part of filling a page."}
+     // The place it already has, as a number: nothing to move.
+     if(call.has("label")&&"m"+call.opt("position")==call.optString("item"))call.remove("position")
      resolveId(call,"item",menu)
      val p=position(call,true)
      if(p=="before"||p=="after"){
@@ -301,10 +346,20 @@ internal object EditAgent {
      if(p=="before"||p=="after")resolveId(call,"anchor",entries)
      require(call.has("collection")||p.isNotEmpty()){"Provide a destination collection or a position."}
     }
-    "set_text","replace_text"->resolveId(call,"target",targets)
+    "set_text","replace_text"->{
+     require(call.optString("target") !in lists){"set_text and replace_text change titles and texts. Entries of a list are changed like this: "+rowsCall()}
+     resolveId(call,"target",targets)
+     if(call.getString("tool")=="replace_text"&&lists.isNotEmpty())
+      require(values[call.getString("target")]?.contains(call.optString("from"),true)!=false){"That text is not in this field. An entry of a list is changed like this: "+rowsCall()}
+    }
     "add_section"->{
      resolveId(call,"page",pages)
      val page=call.getString("page")
+     val kind=call.optString("kind")
+     if(ListRows.isList(kind)){
+      call.put("rows",ListRows.apply(JSONObject().put("kind",kind),call))
+      for(key in listOf("add","change"))call.remove(key)
+     }
      if(call.has("position")||call.has("anchor")){
       require(!call.has("index")){"Use a position and anchor, not an index."}
       val p=position(call)
@@ -322,6 +377,14 @@ internal object EditAgent {
     }
     "duplicate_page","remove_page","inspect_page","add_fun"->resolveId(call,"page",pages)
     "remove_section","set_section_kind"->resolveSection(call)
+    "set_rows"->{
+     val list=lists[call.optString("section")]
+     require(list!=null){"That block has no entries here. Blocks with entries: "+lists.keys.joinToString(", ").ifEmpty{"none on this page"}+"."}
+     val rows=ListRows.apply(list,call)
+     for(key in listOf("add","change","remove"))call.remove(key)
+     resolveSection(call)
+     call.put("rows",rows)
+    }
     "relocate_section"->{
      val source=section(call,"section")
      val dest=if(call.has("page"))id(call,"page",pages) else source.first
@@ -418,7 +481,7 @@ internal object EditAgent {
   val history=JSONArray()
   for(i in 0 until completed.length()){
    val call=JSONObject(completed.getJSONObject(i).toString())
-   for(key in listOf("target","index","images","video"))call.remove(key)
+   for(key in listOf("target","index","images","video","rows"))call.remove(key)
    if(call.has("scope")){
     val scope=call.optString("scope")
     val id=if(scope=="site")"site" else catalog.pageIdForSlug(scope.substringAfter(':').substringBefore(':'))
@@ -441,13 +504,16 @@ internal object EditAgent {
   */
  fun smallPrompt(request:String,catalog:Catalog,registry:JSONArray,completed:JSONArray,kinds:Set<String>,look:JSONObject):String{
   val names=EditRouter.tools(kinds)
-  val shown=tools.filter{it.name in names}.joinToString("\n"){it.help}
+  val list=catalog.list()
+  // Without a list on the page there is nothing to change, only one to add.
+  val shown=tools.filter{it.name in names&&(it.name!="set_rows"||list!=null)}.sortedBy{it.name!="set_rows"}
+   .joinToString("\n"){if(it.name=="set_rows")rowsHelp(list!!.first,list.second) else it.help}
   val steps=applied(catalog,completed)
   return """
 Edit a website. JSON only: exactly ONE tool call, with "done":true when the request is then fulfilled, or "done":false when another step is needed. IDs come from the site below, never from the examples: m = menu item, p = page, s = section, t = text field, a = photo or video.
 $shown
 ${if("detail" in kinds)"Design tokens by value type and scope:\n"+ToolEditPlanner.tokens(registry) else ""}${if("sections" in kinds)"Sticker names: "+(look.optJSONArray("sticker")?:JSONArray()).join(", ").replace("\"","") else ""}
-Change only what is asked, in the language of the site. Do not invent facts. "This page" is visible_page, "this section" is selected_section. If it cannot be done, use respond.
+Change only what is asked, in the language of the site. Do not invent facts, unless the request asks for made-up ones. "This page" is visible_page, "this section" is selected_section. If it cannot be done, use respond.
 ${if(steps.length()>0)"Already done, do not repeat: $steps" else ""}
 Site: ${catalog.brief(kinds)}
 Request: $request
@@ -493,7 +559,7 @@ User request: $request
    "edit_entry"->pages.firstOrNull{it.optString("slug")==call.optString("entry")}?.optString("parent")
    "set_text","replace_text"->call.optString("target").substringBefore(':')
    "relocate_section"->call.optString("to_page")
-   "add_section","remove_page","remove_section","move_section","set_section_kind","set_media","add_fun"->call.optString("page")
+   "add_section","remove_page","remove_section","move_section","set_section_kind","set_media","set_rows","add_fun"->call.optString("page")
    "set_look"->call.optString("page").ifEmpty{null}
    "set_design","set_styles","set_palette","reset_design"->call.optString("scope").split(':').getOrNull(1)
    else->null

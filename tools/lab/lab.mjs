@@ -60,7 +60,7 @@ await Promise.all(Array.from({ length: Math.min(jobs, work.length) }, async () =
       else { const r = await native(root, 'save', p.base || prompts.base); if (!r.ok) throw new Error(r.error); }
     }
     const before = p.kind === 'edit' ? (await native(root, 'plan', {})).plan : null;
-    const r = await bench.ask({ id: p.name, root, request: p.request, fill: !!p.fill, lang: p.lang || '', seed: p.seed, page: 'home', copy: !quick });
+    const r = await bench.ask({ id: p.name, root, request: p.request, fill: !!p.fill, lang: p.lang || '', seed: p.seed, page: p.page || 'home', section: p.section ?? -1, copy: !quick });
     r.prompt = p; r.before = before; r.root = root;
     // The model did not answer in time (a busy computer): that says nothing about the app, so it is no miss, and the rest would fare no better.
     if (/timed out/i.test(r.error || '')) { next = work.length; stalled = true; console.log(`none ${p.name}: the model did not answer in time. Stopping.`); continue; }

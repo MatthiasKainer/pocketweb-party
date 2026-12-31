@@ -232,12 +232,14 @@ internal class SiteEdit(private val phone:AgentPhone,private val request:String,
   val layouts=capabilities.getJSONArray("layouts")
   val themes=capabilities.getJSONArray("themes")
   val look=capabilities.optJSONObject("look")?:JSONObject()
+  val page=EditAgent.Catalog(staged,activePage,selectedSection)
+  val blocks=page.blocks()
   // A model on the phone first says what kind of change this is; a cloud model sees everything at once.
   var kinds:Set<String> = if(!phone.small||namedPage!=null)emptySet() else{
    phone.report(1,phone.w("m.preparingTheNextChange"))
-   askValidated(phone,EditRouter.prompt(request),"Edit",1){EditRouter.decode(it)}
+   askValidated(phone,EditRouter.prompt(request,blocks=blocks),"Edit",1){EditRouter.decode(it).let{found->if(page.listSelected())EditRouter.onList(found) else found}}
   }
-  if("fill" in kinds){askForContent();return}
+  if("fill_site" in kinds){askForContent();return}
   var agentSteps=0
   val agentIdentities=EditAgent.Identities()
   val inspectedPages=linkedSetOf<String>()
@@ -335,9 +337,9 @@ internal class SiteEdit(private val phone:AgentPhone,private val request:String,
     // Nothing to change about the look: then the request was about something else.
     phone.log("No look came of it",e)
     kinds=kinds-EditRouter.looks
-    if(kinds.isEmpty())kinds=askValidated(phone,EditRouter.prompt(request,EditRouter.looks),"Edit",1){EditRouter.decode(it)}-EditRouter.looks
+    if(kinds.isEmpty())kinds=askValidated(phone,EditRouter.prompt(request,EditRouter.looks,blocks),"Edit",1){EditRouter.decode(it)}-EditRouter.looks
     if(kinds.isEmpty())throw Unclear("No kind of change fits")
-    if("fill" in kinds){askForContent();return}
+    if("fill_site" in kinds){askForContent();return}
    }
    var done=kinds.isNotEmpty()&&(kinds-EditRouter.looks).isEmpty()
    while(!done&&agentSteps<EditAgent.MAX_STEPS){

@@ -191,22 +191,29 @@ JSON only: {"colours":"...","layout":"..."}
 internal object EditRouter{
  private class Part(val id:String,val about:String,val example:String,val tools:Set<String>)
  private val parts=listOf(
+  Part("lists","what a list says: prices, opening hours, dates, questions and answers, customer quotes, links or numbers. Add, change, remove or make up entries, or start such a list","on Saturday we open at ten",setOf("set_rows","add_section")),
   Part("look","the style of the whole site: an era, a mood, a theme, modern or retro, calm or wild","make it feel like summer",emptySet()),
-  Part("extra","add or remove one playful thing, the style stays: something that moves over the page, animated letters, stickers, badges, running text, a pet, music","put a duck on my page",emptySet()),
-  Part("detail","one exact thing: a colour, size, corner, border, spacing or alignment","the buttons should be bigger",setOf("set_design","set_styles","set_palette","set_theme","set_appearance","reset_design")),
-  Part("words","change, shorten, translate or correct text that is there: a heading, an introduction, the site's name","shorten the introduction",setOf("set_text","replace_text","inspect_page")),
-  Part("fill","write the texts of the site: fill it with content, replace empty or sample texts on its pages","my pages are still empty, write something",emptySet()),
-  Part("pages","pages and the menu: add, rename, remove, copy or reorder a page","call the Contact page Say hi",setOf("edit_menu_item","add_page","duplicate_page","remove_page","edit_entry")),
-  Part("sections","blocks on a page: add, remove, move or convert a block, contact details, photos that are on the site","move the first block down",setOf("add_section","remove_section","relocate_section","set_section_kind","set_media","add_fun")),
-  Part("article","write a new article, post or entry","write a post about our trip",setOf("start_content")),
-  Part("answer","a question, or a wish no website editor can do","who visited my site",setOf("respond")))
+  Part("decoration","add or remove one playful decoration, the style stays: something that moves over the page, animated letters, stickers, badges, running text, a pet, music","put a duck on my page",emptySet()),
+  Part("detail","how one exact thing looks: a colour, size, corner, border, spacing or alignment","the buttons should be bigger",setOf("set_design","set_styles","set_palette","set_theme","set_appearance","reset_design")),
+  Part("words","change, shorten, translate or correct text inside a page: a heading, an introduction. Also the site's name","shorten the introduction",setOf("set_text","replace_text","set_rows","inspect_page")),
+  Part("fill_site","write the texts of the site: fill it with content, replace empty or sample texts on its pages","my pages are still empty, write something",emptySet()),
+  Part("pages","pages and the menu: add, rename, remove, copy or reorder a page, call a page something else","call the Contact page Say hi",setOf("edit_menu_item","add_page","duplicate_page","remove_page","edit_entry")),
+  Part("sections","blocks on a page: add, remove, move or convert a block, contact details, photos that are on the site","move the first block down",setOf("add_section","remove_section","relocate_section","set_section_kind","set_media","set_rows","add_fun")),
+  Part("new_post","write a new article, post or entry","write a post about our trip",setOf("start_content")),
+  Part("no_change","only when nothing on the site should change: the person asks something, or wants what no website can do","who visited my site",setOf("respond")))
  val ids=parts.map{it.id}
  /** Answered by LookWriter instead of a tool call. */
- val looks=setOf("look","extra")
+ val looks=setOf("look","decoration")
+ /** Who has selected a list talks about it: whatever text the request seemed to be about, its entries are meant. Looks, pages and photos stay. */
+ fun onList(kinds:Set<String>):Set<String>{
+  val loose=setOf("fill_site","new_post","no_change")
+  return if(kinds.any{it in loose||it=="words"})kinds-loose+"lists" else kinds
+ }
  fun tools(chosen:Set<String>):Set<String> = parts.filter{it.id in chosen}.flatMap{it.tools}.toSet()+"respond"
- fun prompt(request:String,without:Set<String> = emptySet()):String="""
+ fun prompt(request:String,without:Set<String> = emptySet(),blocks:String=""):String="""
 What does this request want to change on a website? Pick the kind that fits best; add a second one only if the request clearly asks for two different things.
 ${parts.filter{it.id !in without}.joinToString("\n"){"- "+it.id+": "+it.about+". Example: "+it.example}}
+$blocks
 Request: $request
 JSON only, first what should be different afterwards in a few words, then the kind: {"different":"...","kinds":["..."]}
 """.trim()

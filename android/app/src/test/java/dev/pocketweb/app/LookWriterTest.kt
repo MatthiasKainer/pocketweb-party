@@ -40,10 +40,12 @@ class LookWriterTest{
   assertThrows(IllegalArgumentException::class.java){LookWriter.plain(JSONObject("""{"colours":"homepage"}"""),look)}
  }
  @Test fun aRequestIsRoutedToOneOrTwoKinds(){
-  assertEquals(setOf("extra"),EditRouter.decode(JSONObject("""{"different":"snow","kinds":["extra"]}""")))
+  assertEquals(setOf("decoration"),EditRouter.decode(JSONObject("""{"different":"snow","kinds":["decoration"]}""")))
   assertEquals(setOf("words","pages"),EditRouter.decode(JSONObject("""{"kinds":"words, pages"}""")))
   assertThrows(IllegalArgumentException::class.java){EditRouter.decode(JSONObject("""{"kinds":["content"]}"""))}
   // Whatever the kind, the model can still say that it cannot be done.
+  assertEquals("a selected list is what is meant",setOf("lists"),EditRouter.onList(setOf("no_change")))
+  assertEquals(setOf("look"),EditRouter.onList(setOf("look")))
   for(kind in EditRouter.ids)assertTrue("respond" in EditRouter.tools(setOf(kind)))
  }
 }

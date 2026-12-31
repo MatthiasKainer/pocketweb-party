@@ -102,7 +102,7 @@ fun main(args:Array<String>){
        val direct=if(job.optBoolean("fill"))null else DirectEdits.plan(request,current,page,-1)
        if(direct!=null){out.put("calls",direct).put("local",true);phone.native("tools_commit",direct.toString())}
        else{
-        val edit=SiteEdit(phone,request,current,page,-1,JSONObject(),job.optInt("seed",1))
+        val edit=SiteEdit(phone,request,current,page,job.optInt("section",-1),JSONObject(),job.optInt("seed",1))
         val named=if(job.optBoolean("fill"))null else AiEditPlanner.simplePageName(request)
         try{
          if(named!=null)edit.addPage(named)
