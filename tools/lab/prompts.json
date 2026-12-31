@@ -1,0 +1,415 @@
+{
+ "base": {
+  "schema": "pocketweb.site.v2",
+  "title": "Kestrel & Finch Holding",
+  "tagline": "A small family company",
+  "theme": "mint",
+  "lang": "en",
+  "design": {
+   "layout": "brochure",
+   "font": "sans",
+   "spacing": "normal",
+   "radius": "soft"
+  },
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "heading": "Kestrel & Finch Holding",
+    "intro": "We look after a handful of small companies for the long run.",
+    "sections": [
+     {
+      "title": "What we do",
+      "text": "We buy small workshops whose owners retire, and keep them running where they are."
+     },
+     {
+      "title": "How we work",
+      "text": "Slowly, with our own money, and never more than one new company a year."
+     }
+    ]
+   },
+   {
+    "slug": "about",
+    "title": "About us",
+    "heading": "Two families, one table",
+    "intro": "The company belongs to the people who work in it.",
+    "sections": [
+     {
+      "title": "Our story",
+      "text": "It began in 1998 with a bicycle workshop and a bakery on the same street."
+     }
+    ]
+   },
+   {
+    "slug": "products",
+    "title": "Products & holdings",
+    "heading": "Products & holdings",
+    "intro": "The companies in our care.",
+    "sections": [
+     {
+      "title": "The bicycle workshop",
+      "text": "Repairs, rebuilt frames and a shelf of spare bells."
+     }
+    ]
+   }
+  ]
+ },
+ "suite": [
+  {
+   "id": "rainbow-90s",
+   "kind": "edit",
+   "quick": true,
+   "want": "retro",
+   "request": "This should be blinking with rainbows, 90s style!"
+  },
+  {
+   "id": "de-90er",
+   "kind": "edit",
+   "want": "retro",
+   "request": "Mach daraus eine richtig schrille 90er Homepage mit Blinken und Laufschrift"
+  },
+  {
+   "id": "emo-profile",
+   "kind": "edit",
+   "want": "retro",
+   "request": "make it look like my profile page from 2005, black and hot pink, glitter everywhere"
+  },
+  {
+   "id": "win-desktop",
+   "kind": "edit",
+   "want": "retro",
+   "request": "Make the site look like an old computer desktop with windows"
+  },
+  {
+   "id": "hacker",
+   "kind": "edit",
+   "want": "retro",
+   "request": "I want it to look like a hacker terminal with falling green code"
+  },
+  {
+   "id": "snow",
+   "kind": "edit",
+   "quick": true,
+   "want": "effect",
+   "request": "let it snow on my page",
+   "has": [
+    "\"page.effect\":\"snow\""
+   ]
+  },
+  {
+   "id": "guestbook-sticker",
+   "kind": "edit",
+   "want": "effect",
+   "request": "add an under construction sign and some dancing stickers"
+  },
+  {
+   "id": "rename-menu",
+   "kind": "edit",
+   "quick": true,
+   "want": "plain",
+   "request": "Rename About us to Who we are",
+   "has": [
+    "\"title\":\"Who we are\""
+   ]
+  },
+  {
+   "id": "calm",
+   "kind": "edit",
+   "want": "plain",
+   "request": "Make it a bit calmer and more elegant"
+  },
+  {
+   "id": "cat-home",
+   "kind": "create",
+   "quick": true,
+   "want": "retro",
+   "request": "A 90s homepage about my cat Biscuit who thinks he is a wizard"
+  },
+  {
+   "id": "pet-world",
+   "kind": "create",
+   "want": "retro",
+   "request": "A colourful early 2000s virtual pet world for my imaginary creatures called Mumbles"
+  },
+  {
+   "id": "band-emo",
+   "kind": "create",
+   "want": "retro",
+   "request": "Scene kid page for my band Velvet Static, 2006 style"
+  },
+  {
+   "id": "plumber",
+   "kind": "create",
+   "quick": true,
+   "want": "plain",
+   "request": "A website for my plumbing business in Leeds"
+  },
+  {
+   "id": "modern-again",
+   "kind": "edit",
+   "quick": true,
+   "want": "modern",
+   "request": "That was fun, but please make it clean and modern again",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "title": "Kestrel & Finch Holding",
+    "tagline": "A small family company",
+    "theme": "starry",
+    "lang": "en",
+    "design": {
+     "layout": "brochure",
+     "styles": {
+      "page.world": "homepage",
+      "heading.effect": "blink",
+      "page.effect": "stars",
+      "hero.stickers": "web",
+      "page.trail": "sparkles"
+     }
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "Kestrel & Finch Holding",
+      "intro": "We look after a handful of small companies for the long run.",
+      "sections": [
+       {
+        "title": "What we do",
+        "text": "We buy small workshops whose owners retire, and keep them running where they are."
+       },
+       {
+        "title": "How we work",
+        "text": "Slowly, with our own money, and never more than one new company a year."
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "About us",
+      "heading": "Two families, one table",
+      "intro": "The company belongs to the people who work in it.",
+      "sections": [
+       {
+        "title": "Our story",
+        "text": "It began in 1998 with a bicycle workshop and a bakery on the same street."
+       }
+      ]
+     },
+     {
+      "slug": "products",
+      "title": "Products & holdings",
+      "heading": "Products & holdings",
+      "intro": "The companies in our care.",
+      "sections": [
+       {
+        "title": "The bicycle workshop",
+        "text": "Repairs, rebuilt frames and a shelf of spare bells."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "studio-modern",
+   "kind": "create",
+   "want": "plain",
+   "request": "A modern minimalist website for my architecture studio"
+  },
+  {
+   "id": "recolor",
+   "kind": "edit",
+   "want": "plain",
+   "request": "Make the cards light yellow with thin borders"
+  },
+  {
+   "id": "fill-de",
+   "kind": "edit",
+   "quick": true,
+   "want": "chat",
+   "request": "Befülle mit Inhalten bitte"
+  },
+  {
+   "id": "fill-en",
+   "kind": "edit",
+   "want": "chat",
+   "request": "fill my pages with some text please"
+  },
+  {
+   "id": "filled-de",
+   "kind": "edit",
+   "quick": true,
+   "want": "filled",
+   "fill": true,
+   "lang": "de",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "lang": "de",
+    "title": "Rad & Tat",
+    "tagline": "",
+    "theme": "warm",
+    "design": {
+     "layout": "brochure"
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Start",
+      "heading": "Rad & Tat",
+      "intro": "",
+      "sections": [
+       {
+        "title": "Was wir machen",
+        "text": "",
+        "kind": "text"
+       },
+       {
+        "title": "Preise",
+        "text": "Kleine Inspektion: 49 €\nGroße Inspektion: 89 €",
+        "kind": "prices"
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "Über uns",
+      "heading": "Über uns",
+      "intro": "",
+      "sections": [
+       {
+        "title": "Unsere Werkstatt",
+        "text": "",
+        "kind": "text"
+       }
+      ]
+     }
+    ]
+   },
+   "request": "Befülle mit Inhalten bitte\nWorum es geht: Fahrradwerkstatt in Bretten, wir reparieren alte Räder\nWas Besucher wissen sollen: Reparatur meist in zwei Tagen, wir holen Räder auch ab\nTon: freundlich"
+  }
+ ],
+ "heldout": [
+  {
+   "id": "h-clown",
+   "kind": "edit",
+   "want": "retro",
+   "request": "more is more!! make it look totally insane like the web used to be"
+  },
+  {
+   "id": "h-geek-de",
+   "kind": "edit",
+   "want": "retro",
+   "request": "Sieht langweilig aus, ich will es wie früher im Internetcafé 1999"
+  },
+  {
+   "id": "h-fire",
+   "kind": "edit",
+   "want": "effect",
+   "request": "put flames on the headline"
+  },
+  {
+   "id": "h-text",
+   "kind": "edit",
+   "want": "plain",
+   "request": "Change the heading on the home page to Hello neighbours",
+   "has": [
+    "Hello neighbours"
+   ]
+  },
+  {
+   "id": "h-aliens",
+   "kind": "create",
+   "want": "retro",
+   "request": "My UFO sightings page, should feel like a conspiracy site from 1997"
+  },
+  {
+   "id": "h-vapor",
+   "kind": "create",
+   "want": "retro",
+   "request": "vaporwave shrine for my collection of broken cassette players"
+  },
+  {
+   "id": "h-dentist",
+   "kind": "create",
+   "want": "plain",
+   "request": "Website for a dentist in Graz"
+  },
+  {
+   "id": "h-serious",
+   "kind": "edit",
+   "want": "modern",
+   "request": "Clients complain. Give me something sober and professional.",
+   "base": {
+    "schema": "pocketweb.site.v2",
+    "title": "Kestrel & Finch Holding",
+    "tagline": "A small family company",
+    "theme": "starry",
+    "lang": "en",
+    "design": {
+     "layout": "brochure",
+     "styles": {
+      "page.world": "homepage",
+      "heading.effect": "blink",
+      "page.effect": "stars",
+      "hero.stickers": "web",
+      "page.trail": "sparkles"
+     }
+    },
+    "pages": [
+     {
+      "slug": "home",
+      "title": "Home",
+      "heading": "Kestrel & Finch Holding",
+      "intro": "We look after a handful of small companies for the long run.",
+      "sections": [
+       {
+        "title": "What we do",
+        "text": "We buy small workshops whose owners retire, and keep them running where they are."
+       },
+       {
+        "title": "How we work",
+        "text": "Slowly, with our own money, and never more than one new company a year."
+       }
+      ]
+     },
+     {
+      "slug": "about",
+      "title": "About us",
+      "heading": "Two families, one table",
+      "intro": "The company belongs to the people who work in it.",
+      "sections": [
+       {
+        "title": "Our story",
+        "text": "It began in 1998 with a bicycle workshop and a bakery on the same street."
+       }
+      ]
+     },
+     {
+      "slug": "products",
+      "title": "Products & holdings",
+      "heading": "Products & holdings",
+      "intro": "The companies in our care.",
+      "sections": [
+       {
+        "title": "The bicycle workshop",
+        "text": "Repairs, rebuilt frames and a shelf of spare bells."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-fill-de",
+   "kind": "edit",
+   "want": "chat",
+   "request": "Da steht ja noch gar nichts drin, schreib mal was rein"
+  },
+  {
+   "id": "h-fill-en",
+   "kind": "edit",
+   "want": "chat",
+   "request": "everything looks so empty, can you add some copy"
+  }
+ ]
+}

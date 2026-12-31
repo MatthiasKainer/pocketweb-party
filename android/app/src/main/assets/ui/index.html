@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<title>PocketWeb</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="layout-editor.css">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="retro-editor.css">
+</head>
+<body>
+<div class="shell">
+
+<main class="app screen home on" id="screen-home">
+  <div class="home-scroll">
+  <header class="top">
+    <div class="brand" aria-label="PocketWeb" translate="no">
+      <img class="brand-icon" src="icon-b3.svg" width="34" height="34" alt="">
+      <span class="word">Pocket<em>Web</em></span>
+    </div>
+    <div class="actions">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" data-ta="aria-label:h.menu-btn.menu-btn-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </button>
+      <button class="icon-btn primary" id="new-site" type="button" aria-label="New site" data-ta="aria-label:h.new-site.new-site-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </header>
+  <section class="dash" id="dash" hidden>
+    <div class="dactions"><button type="button" class="dbtn primary" id="dash-post" data-t="h.dash-post">Post news</button><button type="button" class="dbtn" id="dash-share" hidden data-t="h.dash-share">Share link</button><button type="button" class="dbtn" id="dash-qr" hidden data-t="h.dash-qr">QR code</button><button type="button" class="dbtn" id="dash-follow" data-t="h.dash-follow">Sites I follow</button><button type="button" class="dbtn" id="dash-edit" data-t="h.dash-edit">Edit site</button></div>
+    <div class="dcard dstate card-s" id="state-box" hidden><p id="state-text"></p><button type="button" class="dbtn primary" id="state-do" hidden></button></div>
+    <div class="dcard card-s dguest-top" id="guest-top" hidden></div>
+    <div class="dcard dtoday card-s" id="today-box" hidden><h2 class="dtitle" data-t="h.today-box.visitors">Visitors</h2><p id="today-text"></p><p id="today-friends" hidden></p><p class="dnote" id="today-note" hidden></p></div>
+    <div class="dcard dsince card-s" id="since-box" hidden><h2 class="dtitle" data-t="h.since-box.since-you-last-looked">Since you last looked</h2><p id="since-text"></p></div>
+    <div class="dcard dnews card-s" id="news-box" hidden><h2 class="dtitle" id="news-head" data-t="h.news-head">What happened</h2><ul class="dnews-list" id="news-list"></ul></div>
+    <div class="dcard dweekly card-s" id="week-box" hidden><h2 class="dtitle" data-t="h.week-box.how">How your site did</h2><p id="week-text"></p><ul class="dweek-list" id="week-list" hidden></ul><button type="button" class="dbtn" id="week-done" data-t="h.week-done">Done</button></div>
+    <div class="dcard dnext card-s" id="next-box" hidden><h2 class="dtitle" data-t="h.next-box.next-step">Next step</h2><p id="next-text"></p><button type="button" class="dbtn primary" id="next-do"></button></div>
+    <details class="dcard card-s dmore dhandled" id="handled-box" hidden><summary><b data-t="h.handled-box.done">Dealt with</b><small id="handled-count"></small></summary><ul class="dnews-list" id="handled-list"></ul></details>
+    <details class="dcard card-s dmore drequests" id="requests-box" hidden><summary><b data-t="h.requests-box.all-requests">All requests</b><small id="requests-count"></small></summary><p class="dnote" data-t="h.requests-box.name-day-kind-how">Name, day, kind, how to reach them, and whether you replied. Copy all to keep a waiting list somewhere else.</p><ul class="drequests-list" id="requests-list"></ul><div class="dbtns"><button type="button" class="dbtn" id="requests-copy" data-t="h.requests-copy">Copy all</button></div></details>
+    <div class="dsite card-s">
+      <div class="dnow" id="now-box"><b id="now-head"></b><ul id="now-list"></ul><small class="dwhy" id="now-own" hidden></small></div>
+      <div class="dsite-head"><b id="dash-name"></b><span class="chip" id="dash-chip"><span class="dot"></span><b id="dash-state"></b></span></div>
+      <p class="dsite-url" id="dash-url"></p>
+      <div class="dtiles" id="dash-tiles"></div>
+      <div class="dweek" id="dash-week" role="img"></div>
+      <p class="dweek-note" id="dash-week-note"></p>
+      <ul class="dfacts" id="dash-facts"></ul>
+      <div class="drow dfollowers" id="followers-row" hidden><span><b id="followers-head"></b><small id="followers-who"></small></span><ul class="dnews-list" id="followers-list"></ul></div>
+      <div id="dsite-rows"><div class="drow" id="guest-row"><span><b data-t="h.guest-row.guestbook">Guestbook</b><small id="guest-state"></small></span><button type="button" class="dbtn" id="guest-toggle" data-t="h.guest-toggle">Turn on</button></div>
+      <div class="drow"><span><b data-t="h.dsite-rows.if-you-lose-your">If you lose your phone</b><small id="backup-state"></small></span><button type="button" class="dbtn" id="backup-open" data-t="h.backup-open">Open</button></div></div>
+    </div>
+    <details class="dcard card-s dmore dbrought" id="brought-box" hidden><summary><b data-t="h.brought-box.friends">Friends</b><small id="brought-sum"></small></summary>
+      <p id="brought-line"></p><p class="dnote" id="brought-next"></p><ul class="dnews-list" id="brought-list" hidden></ul>
+      <div class="dbtns"><button type="button" class="dbtn" id="brought-share" hidden data-t="h.brought-share">Share your link</button></div><p class="dgoal" id="brought-goal" hidden></p>
+      <div class="dask" id="brought-ask" hidden><label for="brought-by" data-t="h.brought-ask.did-a-friend-s">Did a friend&rsquo;s site show you PocketWeb?</label><p class="dnote" data-t="h.brought-ask.name-it-to-thank">Name it to thank them: their site gets a smaller PocketWeb note. It costs you nothing.</p><div class="dfield"><input id="brought-by" placeholder="Their short name or link" aria-label="Their short name or link" data-ta="aria-label:h.brought-by.brought-by-label;placeholder:h.brought-by.their-short-name-or"><button type="button" class="dbtn" id="brought-send" data-t="h.brought-send">Thank them</button></div></div>
+    </details>
+    <details class="dcard card-s dmore dholiday" id="holiday-more" hidden><summary><b data-t="h.holiday-more.going-away">Going away?</b><small data-t="h.holiday-more.take-your-site-offline">Take your site offline with a note</small></summary>
+      <p class="dnote" data-t="h.holiday-more.while-it-is-off">While it is off, visitors see a page saying so, with your note. Your pages stay on this phone; publish again when you are back.</p>
+      <label class="dlabel" for="holiday-line" data-t="h.holiday-more.your-note">Your note</label>
+      <input id="holiday-line" maxlength="160" placeholder="On holiday until 3 March" aria-label="Note while your site is offline" aria-describedby="holiday-count" data-ta="aria-label:h.holiday-line.holiday-line-label;placeholder:h.holiday-line.on-holiday-until-3"><small class="dcount" id="holiday-count" aria-live="polite" data-t="h.holiday-count">0 of 160 letters</small>
+      <div class="dbtns"><button type="button" class="dbtn primary" id="holiday-go" data-t="h.holiday-go">Take my site offline</button></div>
+    </details>
+    <details class="dcard card-s dmore daway" id="away-more"><summary><b data-t="h.away-more.note-for-visitors-while">Note for visitors while your phone is off</b><small id="away-now"></small></summary>
+      <p class="dnote" data-t="h.away-more.when-your-phone-is">When your phone is off or has no signal, visitors cannot open your site. They see this note instead, and can knock to let you know they came by. The note stays set until you change or clear it, and shows every time your phone is off.</p>
+      <label class="dlabel" for="away-line" data-t="h.away-more.your-note">Your note</label>
+      <input id="away-line" maxlength="160" placeholder="At the market, back Saturday 8:00" aria-label="Away line" aria-describedby="away-count" data-ta="aria-label:h.away-line.away-line-label;placeholder:h.away-line.at-the-market-back"><small class="dcount" id="away-count" aria-live="polite" data-t="h.away-count">0 of 160 letters</small>
+      <div class="dchips" id="away-suggest"><button type="button" data-away-suggest="Back soon" data-t="h.away-suggest.back-soon">Back soon</button><button type="button" data-away-suggest="Asleep" data-t="h.away-suggest.asleep">Asleep</button><button type="button" data-away-suggest="Charging" data-t="h.away-suggest.charging">Charging</button><button type="button" data-away-suggest="At work" data-t="h.away-suggest.at-work">At work</button></div>
+      <label class="dswitch"><input type="checkbox" id="away-open"> <span data-t="h.away-more.say-that-i-am">Say that I am open today</span></label>
+      <input id="away-hours" maxlength="40" placeholder="8:00 to 14:00" aria-label="Open hours" hidden data-ta="aria-label:h.away-hours.away-hours-label;placeholder:h.away-hours.8-00-to-14">
+      <div class="dbtns"><button type="button" class="dbtn primary" id="away-save" data-t="h.away-save">Save note</button><button type="button" class="dbtn" id="away-clear" data-t="h.away-clear">Clear</button></div>
+    </details>
+    <details class="dcard card-s dmore dlist" id="list-more"><summary><b data-t="h.list-more.show-my-business-in">Show my business in the local directory</b><small id="list-now"></small></summary>
+      <p class="dnote" data-t="h.list-more.for-shops-and-local">For shops and local services: people near you find your site at {host}/near. The directory keeps the category, country, town and line you give here. No GPS, no street address.</p>
+      <label class="dlabel" for="list-cat" data-t="h.list-more.what-you-do">What you do</label><select id="list-cat" aria-label="Category" data-ta="aria-label:h.list-cat.list-cat-label"></select>
+      <label class="dlabel" for="list-country" data-t="h.list-more.country-two-letters">Country (two letters)</label><input id="list-country" maxlength="2" list="list-countries" placeholder="DE" autocapitalize="characters" aria-label="Country, two letters" data-ta="aria-label:h.list-country.list-country-label;placeholder:h.list-country.de">
+      <datalist id="list-countries"><option value="DE"><option value="AT"><option value="CH"><option value="GB"><option value="IE"><option value="FR"><option value="ES"><option value="IT"><option value="NL"><option value="BE"><option value="DK"><option value="SE"><option value="NO"><option value="FI"><option value="PL"><option value="PT"><option value="US"><option value="CA"><option value="AU"><option value="NZ"></datalist>
+      <label class="dlabel" for="list-town" data-t="h.list-more.town">Town</label><input id="list-town" maxlength="124" placeholder="Town" aria-label="Town" data-ta="aria-label:h.list-town.list-town-label;placeholder:h.list-town.town"><span class="dnote" data-t="h.list-town.hint">Up to three, with commas</span>
+      <label class="dlabel" for="list-line" data-t="h.list-more.one-line-about-you">One line about you</label><input id="list-line" maxlength="80" placeholder="Up to 80 characters" aria-label="One line about you" data-ta="aria-label:h.list-line.list-line-label;placeholder:h.list-line.up-to-80-characters">
+      <div class="dbtns"><button type="button" class="dbtn primary" id="list-save" data-t="h.list-save">List my site</button><button type="button" class="dbtn" id="list-remove" hidden data-t="h.list-remove">Remove listing</button><a class="dbtn" id="list-link" hidden data-t="h.list-link">See your town</a></div>
+    </details>
+  </section>
+  <div class="dcard card-s earlier" id="earlier-box" hidden><b id="earlier-name"></b><p class="dnote" id="earlier-note"></p><button type="button" class="dbtn primary" id="earlier-back" data-bring-back="" data-t="h.earlier-back">Bring it back</button></div>
+  <section class="hero" id="home-hero">
+    <h1 data-th="h.home-hero.everything-starts-with-a">Everything starts with a <em>blank page.</em></h1>
+    <p class="sub" data-t="h.home-hero.pick-what-your-site">Pick what your site is for, or describe it in the box below. Your site lives on this phone: people can visit it while the phone is on and online, also when the app is closed.</p>
+    <div class="illo" aria-hidden="true">
+      <svg viewBox="0 0 346 118" preserveAspectRatio="xMidYMax meet" fill="none">
+        <g class="illo-lines" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".7">
+          <path d="M173 70 C120 60 80 40 40 46"/><path d="M173 70 C226 60 270 34 308 40"/>
+          <path d="M173 70 C135 80 100 92 70 96"/><path d="M173 70 C215 82 250 94 282 98"/>
+        </g>
+        <g>
+          <circle cx="40" cy="46" r="13" fill="var(--bg-2)"/><circle cx="40" cy="46" r="4" fill="var(--ink-3)"/>
+          <circle cx="308" cy="40" r="15" fill="var(--accent-soft)"/>
+          <path d="M301 40h14M308 33c-3 4-3 10 0 14M308 33c3 4 3 10 0 14" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="308" cy="40" r="7" stroke="var(--accent)" stroke-width="1.4"/>
+          <circle cx="70" cy="96" r="9" fill="var(--bg-2)"/><circle cx="70" cy="96" r="3" fill="var(--live)"/>
+          <circle cx="282" cy="98" r="10" fill="var(--bg-2)"/><circle cx="282" cy="98" r="3" fill="var(--ink-3)"/>
+        </g>
+        <g stroke="var(--live)" stroke-linecap="round" fill="none">
+          <path d="M157 36a23 23 0 0 1 32 0" stroke-width="2" opacity=".95"/>
+          <path d="M147 25a37 37 0 0 1 52 0" stroke-width="2" opacity=".6"/>
+          <path d="M137 14a51 51 0 0 1 72 0" stroke-width="2" opacity=".28"/>
+        </g>
+        <g>
+          <rect x="149" y="46" width="48" height="84" rx="11" fill="var(--forest)"/>
+          <rect x="153" y="50" width="40" height="76" rx="8" fill="var(--surface)"/>
+          <rect x="167" y="53" width="12" height="3" rx="1.5" fill="var(--forest)"/>
+          <rect x="158" y="62" width="30" height="16" rx="4" fill="var(--accent-soft)"/>
+          <rect x="158" y="82" width="22" height="3" rx="1.5" fill="var(--ink-3)" opacity=".6"/>
+          <rect x="158" y="88" width="28" height="3" rx="1.5" fill="var(--ink-3)" opacity=".4"/>
+          <rect x="158" y="94" width="18" height="3" rx="1.5" fill="var(--ink-3)" opacity=".4"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <div class="sect"><h2 data-t="h.screen-home.what-is-your-site">What is your site for?</h2></div>
+  <!-- Every kind of site, filled from kits.js, and "Something else" last. -->
+  <div class="grid kinds" id="ideas"></div>
+  <details class="site-presets card-s" id="site-presets">
+    <summary data-t="h.site-presets.or-start-from-colours">Or start from colours and a layout</summary>
+    <div class="preset-options">
+      <label for="site-type" data-t="h.site-presets.site-type">Site type</label><select id="site-type"></select>
+      <label for="site-world" data-t="h.site-presets.style">Style</label><select id="site-world"></select>
+      <label for="site-layout" data-t="h.site-presets.layout">Layout</label><select id="site-layout"></select>
+      <label for="site-theme" data-t="h.site-presets.color-theme">Color theme</label><select id="site-theme"></select>
+      <button type="button" class="build" id="preset-build" data-t="h.preset-build">Start with this look</button>
+    </div>
+  </details>
+  <button class="sites" id="my-sites" type="button">
+    <span class="stack"><span></span><span></span><span></span></span>
+    <span class="lbl" id="sites-label" data-th="h.sites-label"><b>My sites</b> — nothing live yet</span>
+    <span class="count" id="sites-count">0</span>
+  </button>
+  </div>
+  <div class="dock">
+    <form class="composer" id="home-form">
+      <button type="button" class="mic" data-dictate="home-input" aria-label="Dictate" data-ta="aria-label:h.home-form.dictate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <input id="home-input" type="text" maxlength="1600" placeholder="Describe your site…" aria-label="Describe your site" autocomplete="off" data-ta="aria-label:h.home-input.home-input-label;placeholder:h.home-input.describe-your-site">
+      <button type="submit" class="build"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span data-t="h.home-form.start">Start</span></button>
+    </form>
+    <p class="hint" id="home-hint" data-t="h.home-hint">For example: “Hair salon in Linz, open Tuesday to Saturday”.</p>
+  </div>
+</main>
+
+<main class="app screen loading" id="screen-loading">
+  <header class="top">
+    <span class="ttl" id="load-title" data-t="h.load-title">Building your site</span>
+    <button class="cancel card-s" id="cancel-build" type="button" aria-label="Cancel" data-ta="aria-label:h.cancel-build.cancel-build-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-t="h.cancel-build.cancel">Cancel</span></button>
+  </header>
+  <div class="chiprow"><span class="chip"><span class="dot"></span><b id="engine-where" data-t="h.screen-loading.on-your-phone">On your phone</b><span class="sep">·</span><span id="engine-name" translate="no">Gemini Nano</span><span id="engine-private"><span class="sep">·</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-t="h.screen-loading.private">private</span></span></span></div>
+  <div class="bubble"><p class="q card-s"><small data-t="h.screen-loading.your-prompt">Your prompt</small><span id="load-prompt"></span></p></div>
+  <section class="prog card-s">
+    <div class="prow">
+      <div class="ring">
+        <svg viewBox="0 0 84 84"><circle class="track" cx="42" cy="42" r="36" fill="none" stroke-width="7"/><circle class="bar" id="bar" cx="42" cy="42" r="36" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg>
+        <span class="pct"><span><span id="pct">0</span><sup>%</sup></span></span>
+      </div>
+      <div class="now">
+        <div class="k" id="k" data-t="h.k">Step 1 of 5</div>
+        <h1 id="h" data-t="h.h">Checking your site and AI</h1>
+        <p class="sub" id="sub" data-t="h.sub">Reading your prompt…</p>
+      </div>
+    </div>
+    <ul class="steps" id="steps">
+      <li><span class="b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-t="h.steps.checking-your-site-and">Checking your site and AI</span><span class="t"></span></li>
+      <li><span class="b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-t="h.steps.preparing-changes">Preparing changes</span><span class="t"></span></li>
+      <li><span class="b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-t="h.steps.applying-edits">Applying edits</span><span class="t"></span></li>
+      <li><span class="b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-t="h.steps.saving-your-website">Saving your website</span><span class="t"></span></li>
+      <li><span class="b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-t="h.steps.reloading-the-saved-preview">Reloading the saved preview</span><span class="t"></span></li>
+    </ul>
+  </section>
+  <section class="pv card-s">
+    <span class="lbl" id="loading-preview-label" data-t="h.loading-preview-label">Preview</span>
+    <div id="loading-preview" aria-label="Website preview" data-ta="aria-label:h.loading-preview.loading-preview-label"></div>
+  </section>
+  <p class="eta"><span id="eta" data-t="h.eta">Waiting for the site engine…</span> <span data-t="h.screen-loading.please-keep-the-app">· please keep the app open</span></p>
+  <section class="fail" id="load-fail" hidden>
+    <p class="fail-k" data-t="h.load-fail.couldn-t-finish">Couldn’t finish</p>
+    <h2 data-t="h.load-fail.this-step-didn-t">This step didn’t work</h2>
+    <p id="fail-text"></p>
+    <div class="fail-actions">
+      <button class="btn primary" id="fail-retry" type="button" data-t="h.fail-retry">Try again</button>
+      <button class="btn" id="fail-chat" type="button" hidden data-t="h.fail-chat">Talk it through in the chat</button>
+      <button class="btn ghost" id="fail-back" type="button" data-t="h.fail-back">Back</button>
+    </div>
+  </section>
+</main>
+
+<main class="app screen editor" id="screen-editor">
+  <header class="etop">
+    <button class="icon-btn" id="back-home" type="button" aria-label="Back" data-ta="aria-label:h.back-home.back-home-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="meta"><button type="button" class="nm" id="edit-name" aria-label="Rename your site" data-t="h.edit-name" data-ta="aria-label:h.edit-name.edit-name-label">Site</button><div class="st"><span class="dot"></span><span id="edit-status" data-t="h.edit-status">Draft · saved</span></div></div>
+    <button class="icon-btn" id="preview-btn" type="button" aria-label="See it as visitors will" title="See it as visitors will" aria-pressed="false" data-ta="aria-label:h.preview-btn.preview-btn-label;title:h.preview-btn.see-it-as-visitors"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="pub" id="open-publish" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg><span id="open-publish-word" data-t="h.open-publish-word">Publish</span></button>
+  </header>
+  <div class="editor-history" aria-label="Edit history" data-ta="aria-label:h.screen-editor.edit-history">
+    <span class="page-tools" id="page-tools" hidden><button type="button" id="page-left" aria-label="Move this page earlier in the menu" data-ta="aria-label:h.page-left.page-left-label">◂</button><button type="button" id="page-right" aria-label="Move this page later in the menu" data-ta="aria-label:h.page-right.page-right-label">▸</button><button type="button" id="page-remove" data-t="h.page-remove">Remove page</button></span>
+    <button type="button" id="editor-undo" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5M4 15h10a6 6 0 0 0 0-12"/></svg><span data-t="h.editor-undo.undo">Undo</span></button>
+    <button type="button" id="editor-redo" disabled><span data-t="h.editor-redo.redo">Redo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 10 5 5-5 5m5-5H10a6 6 0 0 1 0-12"/></svg></button>
+  </div>
+  <div class="model-hint" id="model-hint" hidden><span data-t="h.model-hint.tap-any-words-to">Tap any words to change them. The + button adds sections, pages and photos.</span><button type="button" id="model-hint-close" aria-label="Dismiss" data-ta="aria-label:h.model-hint-close.model-hint-close-label">×</button></div>
+  <div class="device">
+    <div class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="11" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="edit-url" data-t="h.edit-url">Not online yet</span><button class="linkish" id="edit-live" type="button" hidden data-t="h.edit-live">See what visitors have now</button></div>
+    <div class="canvas" id="site-mount"></div>
+  </div>
+  <div class="dock" id="editor-dock">
+    <details id="assistant-history" class="assistant-history" hidden><summary data-t="h.assistant-history.what-you-asked-for">What you asked for</summary><div id="assistant-log" class="assistant-log" role="log" aria-live="polite"></div></details>
+    <div id="rewrite-context" class="rewrite-context" hidden>
+      <div><b data-t="h.rewrite-context.rewrite-selected-text">Rewrite selected text</b><p id="rewrite-text"></p></div>
+      <button type="button" id="rewrite-cancel" aria-label="Cancel rewrite" data-t="h.rewrite-cancel" data-ta="aria-label:h.rewrite-cancel.rewrite-cancel-label">Cancel</button>
+    </div>
+    <div class="qa">
+      <button type="button" data-chip="look"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h9"/></svg><span data-t="h.editor-dock.change-the-look">Change the look</span></button>
+      <button type="button" data-chip="photos"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-t="h.editor-dock.add-photos">Add photos</span></button>
+      <button type="button" data-chip="post"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-t="h.editor-dock.write-a-post">Write a post</span></button>
+      <button type="button" data-chip="shorter" id="chip-shorter" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg><span data-t="h.chip-shorter.shorter-text">Shorter text</span></button>
+    </div>
+    <form class="composer" id="editor-form">
+      <button type="button" class="round" id="open-add" aria-label="Add to site" data-ta="aria-label:h.open-add.open-add-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <input id="editor-input" type="text" maxlength="1600" placeholder="Ask for a change…" aria-label="Ask for a change" autocomplete="off" data-ta="aria-label:h.editor-input.editor-input-label;placeholder:h.editor-input.ask-for-a-change">
+      <button type="button" class="ghosticon" data-dictate="editor-input" aria-label="Dictate" data-ta="aria-label:h.editor-form.dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="submit" class="build"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span id="update-label" data-t="h.update-label">Change</span></button>
+    </form>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-label="Add to your site" hidden data-ta="aria-label:h.sheet.sheet-label">
+    <div class="grab"></div>
+    <div class="sh-top"><div><h2 id="sheet-title" data-t="h.sheet-title">Add to your site</h2><p id="sheet-where" data-t="h.sheet-where">Inserted below the selection</p></div>
+      <button class="icon-btn sm" id="close-sheet" type="button" aria-label="Close" data-ta="aria-label:h.close-sheet.close-sheet-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="tiles">
+      <button class="tile" type="button" id="content-add-tile" data-add="content"><span class="ic">✦</span><span data-t="h.content-add-tile.article-or-entry">Article or entry</span></button>
+      <button class="tile" type="button" id="add-page-tile" data-add="page"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span data-t="h.add-page-tile.page">Page</span></button>
+      <button class="tile" type="button" id="guestbook-add-tile" data-add="guestbook"><span class="ic">✎</span><span data-t="h.guestbook-add-tile.guestbook">Guestbook</span></button>
+      <button class="tile" type="button" id="friends-add-tile" data-add="friends"><span class="ic">♥</span><span data-t="h.friends-add-tile.friends">Friends</span></button>
+      <button class="tile hot" type="button" data-add="section"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span><span data-t="h.sheet.text">Text</span></button>
+      <button class="tile" type="button" data-add="gallery"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><span data-t="h.sheet.photos">Photos</span></button>
+      <button class="tile" type="button" data-add="video"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span data-t="h.sheet.video">Video</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.for-a-business">For a business</span></div>
+    <div class="tiles" id="biz-tiles">
+      <button class="tile" type="button" data-biz="buttons"><span class="ic">☎</span><span data-t="h.biz-tiles.call-and-message-buttons">Call and message buttons</span></button>
+      <button class="tile" type="button" data-biz="hours"><span class="ic">◷</span><span data-t="h.biz-tiles.opening-hours">Opening hours</span></button>
+      <button class="tile" type="button" data-biz="prices"><span class="ic">€</span><span data-t="h.biz-tiles.price-list">Price list</span></button>
+      <button class="tile" type="button" data-biz="callback"><span class="ic">✉</span><span data-t="h.biz-tiles.ask-for-a-call">Ask for a call back</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.links-and-numbers">Links and numbers</span></div>
+    <div class="tiles" id="links-tiles">
+      <button class="tile" type="button" data-biz="links"><span class="ic">↗</span><span data-t="h.links-tiles.link-list">Link list</span></button>
+      <button class="tile" type="button" data-biz="numbers"><span class="ic">№</span><span data-t="h.links-tiles.numbers">Numbers</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.dates-and-schedules">Dates and schedules</span></div>
+    <div class="tiles" id="dates-tiles">
+      <button class="tile" type="button" data-biz="dates"><span class="ic">▦</span><span data-t="h.dates-tiles.upcoming-dates">Upcoming dates</span></button>
+      <button class="tile" type="button" data-biz="timetable"><span class="ic">◷</span><span data-t="h.dates-tiles.every-week-timetable">Every week (timetable)</span></button>
+      <button class="tile" type="button" data-biz="timeline"><span class="ic">⌁</span><span data-t="h.dates-tiles.timeline">Timeline</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.words-from-others">Words from others</span></div>
+    <div class="tiles" id="words-tiles">
+      <button class="tile" type="button" data-biz="quotes"><span class="ic">“</span><span data-t="h.words-tiles.quotes">Quotes</span></button>
+      <button class="tile" type="button" data-biz="questions"><span class="ic">?</span><span data-t="h.words-tiles.questions-and-answers">Questions and answers</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.fun-stuff">Fun stuff</span></div>
+    <div class="tiles" id="fun-tiles">
+      <button class="tile" type="button" data-biz="ticker"><span class="ic">»</span><span data-t="h.fun-tiles.running-text">Running text</span></button>
+      <button class="tile" type="button" data-biz="badges"><span class="ic">▭</span><span data-t="h.fun-tiles.badges">Badges</span></button>
+      <button class="tile" type="button" data-biz="stickers"><span class="ic">★</span><span data-t="h.fun-tiles.stickers">Stickers</span></button>
+      <button class="tile" type="button" data-biz="pet"><span class="ic">♥</span><span data-t="h.fun-tiles.pet">Pet</span></button>
+      <button class="tile" type="button" data-biz="tune"><span class="ic">♪</span><span data-t="h.fun-tiles.tune">Tune</span></button>
+    </div>
+    <div class="sub-h"><span class="label" data-t="h.sheet.section-templates">Section templates</span><button type="button" id="see-templates" data-t="h.see-templates">See all</button></div>
+    <div class="tpls" id="tpls">
+      <button class="tpl" type="button" data-template="text"><div class="th"><i class="h"></i><i></i><i class="w85"></i><i class="w60"></i></div><b data-t="h.tpls.text">Text</b><small data-t="h.tpls.heading-story">Heading &amp; story</small></button>
+      <button class="tpl" type="button" data-template="gallery"><div class="th"><div class="g"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><b data-t="h.tpls.gallery">Gallery</b><small data-t="h.tpls.several-photos">Several photos</small></button>
+      <button class="tpl" type="button" data-template="contact"><div class="th"><i class="h w50"></i><div class="f"></div><div class="f"></div><div class="bt"></div></div><b data-t="h.tpls.contact-form">Contact form</b><small data-t="h.tpls.name-email-note">Name, email, note</small></button>
+      <button class="tpl" type="button" id="blog-template" data-template="blog"><div class="th"><i class="w35"></i><i class="h"></i><i></i><i class="w75"></i></div><b data-t="h.blog-template.blog-post">Blog post</b><small data-t="h.blog-template.title-date-body">Title, date, body</small></button>
+    </div>
+    <div class="orhint"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span data-t="h.sheet.or-just-describe-it">Or just describe it in the bar below</span></div>
+    <p class="sheet-note" id="sheet-note" hidden></p>
+  </section>
+  <div class="dock sheet-dock" id="sheet-dock" hidden>
+    <form class="composer" id="sheet-form">
+      <button type="button" class="round" data-dictate="sheet-input" aria-label="Dictate" data-ta="aria-label:h.sheet-form.dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input id="sheet-input" type="text" placeholder="“A gallery of our road trip…”" aria-label="Words to add" autocomplete="off" data-ta="aria-label:h.sheet-input.sheet-input-label;placeholder:h.sheet-input.a-gallery-of-our">
+      <button type="submit" class="build"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span data-t="h.sheet-form.add">Add</span></button>
+    </form>
+  </div>
+</main>
+
+<main class="app screen publish" id="screen-publish">
+  <header class="ptop">
+    <button class="icon-btn" id="publish-back" type="button" aria-label="Back" data-ta="aria-label:h.publish-back.publish-back-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="t" data-t="h.screen-publish.publish">Publish</span>
+    <button class="icon-btn" id="publish-close" type="button" aria-label="Close" data-ta="aria-label:h.publish-close.publish-close-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="publish-body">
+    <h1 class="big" id="pub-head" data-th="h.pub-head">Put your site <em>online.</em></h1>
+    <div class="sum card-s">
+      <div class="thumb" id="pub-thumb"></div>
+      <div class="who"><b id="pub-name" data-t="h.pub-name">Site</b><small id="pub-meta" data-t="h.pub-meta">1 page</small></div>
+      <button class="icon-btn sm edit" id="publish-edit" type="button" aria-label="Edit" data-ta="aria-label:h.publish-edit.publish-edit-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+    </div>
+    <div class="label f-l" id="address-label" data-t="h.address-label">Public address</div>
+    <div class="published-address" id="addr-row"><span id="address" data-t="h.address">https://{host}/s/…</span></div>
+    <div class="avail" id="avail"><span id="avail-text" data-t="h.avail-text">Your site’s address. It stays the same every time you publish.</span></div>
+    <div id="name-part">
+      <div class="label f-l" data-t="h.name-part.short-name">Short name</div>
+      <label class="published-address name-row"><input id="site-name" type="text" maxlength="32" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Short name" data-ta="aria-label:h.site-name.site-name-label"><span id="name-suffix" translate="no">.pocketweb.party</span></label>
+      <div class="avail asks"><span id="name-text"></span></div>
+    </div>
+    <div class="label f-l"><label for="site-lang" data-t="h.site-lang.label">Language of your site</label></div>
+    <div class="site-lang"><select id="site-lang"></select><p class="keep-note" data-t="h.site-lang.note">Menus, forms and dates on your site are in this language.</p></div>
+    <div class="label f-l" data-t="h.screen-publish.who-can-see-it">Who can see it</div>
+    <div class="vis">
+      <button class="opt on" type="button" data-vis="public"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.5-3 14.5 0 18M12 3c3 3.5 3 14.5 0 18"/></svg></span><span><b data-t="h.screen-publish.everyone">Everyone</b><small data-t="h.screen-publish.anyone-with-the-address">Anyone with the address can visit</small></span><span class="r"></span></button>
+      <button class="opt" type="button" data-vis="link"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><span><b data-t="h.screen-publish.only-my-wi-fi">Only my Wi-Fi</b><small data-t="h.screen-publish.people-on-the-same">People on the same Wi-Fi as this phone, with the link</small></span><span class="r"></span></button>
+    </div>
+    <div class="host">
+      <div class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><div><b data-t="h.screen-publish.your-site-lives-on">Your site lives on this phone</b><p data-t="h.screen-publish.visitors-can-open-it">Visitors can open it while this phone is on and online. Best on Wi‑Fi and charging.</p></div></div>
+      <button class="tg" id="keep-awake" type="button" role="switch" aria-checked="true"><span data-t="h.keep-awake.keep-online-when-screen">Keep online when screen is off</span><span class="tg-r"><b class="tg-word" id="keep-word" data-t="h.keep-word">On</b><span class="sw on" id="keep-sw"></span></span></button>
+      <p class="keep-note" id="keep-note"></p>
+    </div>
+    <p class="avail asks" id="publish-asks" hidden></p>
+    <div class="leftovers" id="publish-example" hidden><p id="publish-example-head"></p><ul id="publish-example-list"></ul><button class="linkish" id="drop-examples" type="button" data-t="h.drop-examples">Remove the examples I did not change</button></div>
+  </div>
+  <div class="cta">
+    <button class="btn primary" id="do-publish" type="button" data-t="h.do-publish">Publish my site</button>
+    <p id="pub-after" data-t="h.screen-publish.free-no-account-needed">Visitors then get your pages as the editor shows them, without the grey examples. Free · no account needed · you can take it offline any time</p>
+    <button class="btn ghost" id="take-down" type="button" hidden data-t="h.take-down">Take my site offline</button>
+  </div>
+</main>
+
+<main class="app screen following" id="screen-following">
+  <header class="ptop"><button class="icon-btn" id="following-back" type="button" aria-label="Back" data-ta="aria-label:h.following-back.following-back-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="t" data-t="h.screen-following.sites-i-follow">Sites I follow</span><button class="icon-btn" id="following-refresh" type="button" aria-label="Refresh" data-ta="aria-label:h.following-refresh.following-refresh-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button></header>
+  <form class="follow-add" id="follow-form"><input id="follow-address" type="text" maxlength="120" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="A short name or link, like maya" aria-label="Site to follow" data-ta="aria-label:h.follow-address.follow-address-label;placeholder:h.follow-address.a-short-name-or"><button class="btn primary" id="follow-add-btn" type="submit" data-t="h.follow-add-btn">Follow</button></form>
+  <p class="follow-note" id="follow-note" role="status" hidden></p>
+  <div class="follow-empty" id="follow-empty" hidden><p data-t="h.follow-empty.follow-other-pocketweb-sites">Follow other PocketWeb sites and their newest posts show up here.</p><button class="btn ghost" id="follow-empty-add" type="button" data-t="h.follow-empty-add">Add a site</button><ul class="dnews-list" id="follow-ideas" hidden></ul><button class="btn ghost" id="follow-near" type="button" hidden></button></div>
+  <ul class="follow-feed" id="follow-feed"></ul>
+  <h2 class="follow-h" id="follow-sites-head" hidden data-t="h.follow-sites-head">Sites you follow</h2><p class="dwhy" id="follow-sites-what" data-t="knock.whatSites">Knock: a hello without words. Put on my site: a link to them in the Friends block on your home page.</p>
+  <ul class="follow-sites" id="follow-sites"></ul>
+  <h2 class="follow-h" id="blocked-head" hidden data-t="h.blocked-head">Blocked sites</h2>
+  <ul class="follow-sites" id="blocked-sites"></ul>
+</main>
+
+<main class="app screen published" id="screen-published">
+  <header class="ptop"><button class="icon-btn" id="published-close" type="button" aria-label="Close" data-ta="aria-label:h.published-close.published-close-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="cele"><svg class="conf" viewBox="0 0 350 150" fill="none" aria-hidden="true">
+    <g fill="var(--accent)"><path d="M62 40l2.2 6.3 6.3 2.2-6.3 2.2L62 57l-2.2-6.3-6.3-2.2 6.3-2.2z"/><circle cx="292" cy="104" r="3.5"/><rect x="250" y="22" width="9" height="4" rx="2" transform="rotate(30 254 24)"/></g>
+    <g fill="var(--live)"><circle cx="95" cy="112" r="3"/><path d="M288 46l1.6 4.4 4.4 1.6-4.4 1.6L288 58l-1.6-4.4-4.4-1.6 4.4-1.6z"/><rect x="40" y="92" width="9" height="4" rx="2" transform="rotate(-25 44 94)"/></g>
+    <g fill="color-mix(in srgb,var(--ink) 22%,transparent)"><circle cx="120" cy="26" r="2.5"/><circle cx="318" cy="74" r="2"/><circle cx="30" cy="62" r="2"/><circle cx="236" cy="128" r="2.5"/></g>
+  </svg><div class="badge"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+  <h1 id="live-head" data-th="h.live-head">Your site is <em>online.</em></h1>
+  <p class="lead" id="live-lead"></p>
+  <div class="chiprow"><span class="chip"><span class="dot"></span><b id="live-chip" data-t="h.live-chip">Online</b><span class="sep">·</span><span data-t="h.screen-published.from-this-phone">from this phone</span></span></div>
+  <section class="share card-s">
+    <div class="urlrow"><span class="g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.5-3 14.5 0 18M12 3c3 3.5 3 14.5 0 18"/></svg></span>
+      <span class="u" id="live-url"></span>
+      <button class="icon-btn" id="copy-url" type="button" aria-label="Copy link" data-ta="aria-label:h.copy-url.copy-url-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg></button>
+      <button class="icon-btn primary" id="share-url" type="button" aria-label="Share" data-ta="aria-label:h.share-url.share-url-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg></button></div>
+    <div class="qrrow"><div class="qr" id="qr"></div>
+      <div><b data-t="h.screen-published.scan-to-visit">Scan to visit</b><p data-t="h.screen-published.point-any-camera-here">Point any camera here to open the site — no app needed.</p><button class="linkish" id="save-qr" type="button"><span data-t="h.save-qr.qr-code-to-print">QR code to print or share</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  </section>
+  <!-- After the link, in one line: the link is what the moment is about. -->
+  <p class="live-pending" id="live-pending" hidden><span data-t="h.live-pending.text">Visitors have your site as it was when you took it offline. The changes you made since are not online yet.</span> <button class="linkish" id="live-publish-changes" type="button" data-t="h.live-publish-changes">Publish changes</button></p>
+  <div class="backup-offer" id="backup-offer" hidden><span data-t="h.backup-offer.if-you-lose-your">If you lose your phone, your address comes back only with your recovery words.</span> <button class="linkish" type="button" data-recovery="words" data-t="h.backup-offer.write-them-down">Write them down</button> <button class="linkish" type="button" id="backup-later" data-t="h.backup-later">Later</button></div>
+  <div class="stats">
+    <div class="stat card-s"><b id="stat-visitors">0</b><small data-t="h.screen-published.visitors">Visitors</small></div>
+    <div class="stat card-s" id="stat-served-box"><b id="stat-served" data-t="h.stat-served">0 KB</b><small data-t="h.screen-published.served">Served</small></div>
+    <div class="stat card-s" id="stat-uptime-box"><b id="stat-uptime">—</b><small data-t="h.screen-published.uptime">Uptime</small></div>
+  </div>
+  <div class="acts">
+    <button class="btn ghost" id="keep-editing" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-t="h.keep-editing.keep-editing">Keep editing</span></button>
+    <button class="btn primary" id="view-site" type="button"><span data-t="h.view-site.view-site">View site</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="spark" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>
+  </div>
+</main>
+
+<div class="pop" id="menu-pop" hidden>
+  <button type="button" id="identity-btn" data-t="h.identity-btn">If you lose your phone</button>
+  <button type="button" id="undo-btn" data-t="h.undo-btn">Undo</button>
+  <button type="button" id="redo-btn" data-t="h.redo-btn">Redo</button>
+  <button type="button" id="settings-btn" data-t="h.settings-btn">Writing helper (optional)</button>
+  <button type="button" id="start-new" data-t="h.start-new">Start a new site</button>
+  <button type="button" id="lang-btn" data-t="h.lang-btn">Language</button>
+  <button type="button" id="host-btn" data-t="h.host-title">Where my site is hosted</button>
+  <div id="earlier-menu"></div>
+  <button type="button" id="ai-report-btn" data-t="h.ai-report-btn" hidden>Report AI text</button>
+  <button type="button" id="rules-btn" data-terms="" data-t="h.rules-btn">How PocketWeb works and the rules</button>
+  <button type="button" id="who-btn" data-terms="#who" data-t="h.who-btn">Who runs PocketWeb</button>
+  <button type="button" id="privacy-btn" data-t="h.privacy-btn">Privacy policy</button>
+</div>
+<section id="content-interview" class="content-interview" role="dialog" aria-label="Writing assistant" aria-modal="true" hidden data-ta="aria-label:h.content-interview.content-interview-label">
+  <header class="interview-top"><div><p id="content-progress" data-t="h.content-progress">Writing together</p><h2 id="content-title" data-t="h.content-title">New entry</h2></div><div class="interview-header-actions"><button type="button" class="icon-btn" id="content-settings" aria-label="Change content type and collection" data-ta="aria-label:h.content-settings.content-settings-label">⚙</button><button type="button" class="icon-btn" id="content-close" aria-label="Close" data-ta="aria-label:h.content-close.content-close-label">×</button></div></header>
+  <div id="content-options" class="interview-options" hidden>
+    <label for="content-type" data-t="h.content-options.content-type">Content type</label><select id="content-type"></select>
+    <label for="content-parent" data-t="h.content-options.collection">Collection</label><select id="content-parent"></select>
+  </div>
+  <div id="content-source" class="content-source" hidden><div><b id="content-source-label"></b><button type="button" id="content-source-clear" data-t="h.content-source-clear">Remove source</button></div><div id="content-source-photos" class="content-source-photos"></div></div>
+  <div class="content-chat" id="content-chat" role="log" aria-live="polite"></div>
+  <div class="site-chips" id="content-chips" hidden></div>
+  <div class="content-chat-dock" id="content-dock">
+    <div class="interview-actions"><button type="button" id="content-back" data-t="h.content-back">Back</button><button type="button" id="content-skip" data-t="h.content-skip">Skip</button><button type="button" class="build" id="content-ai" data-t="h.content-ai">Write article</button></div>
+    <form id="content-form" class="chat-composer">
+      <textarea id="content-answer" rows="2" maxlength="1600" placeholder="Message…" aria-label="Your message" data-ta="aria-label:h.content-answer.content-answer-label;placeholder:h.content-answer.message"></textarea>
+      <button type="button" class="ghosticon" data-dictate="content-answer" aria-label="Dictate message" data-ta="aria-label:h.content-form.dictate-message"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="submit" class="build" id="content-next" aria-label="Send message" data-ta="aria-label:h.content-next.content-next-label">↑</button>
+    </form>
+  </div>
+</section>
+<div class="id-sheet card-s" id="identity" role="dialog" aria-labelledby="identity-title" hidden>
+  <h2 id="identity-title" data-t="h.identity-title">If you lose your phone</h2>
+  <p class="id-state" id="identity-state"></p>
+  <p data-t="h.identity.your-address-belongs-to">Your address belongs to this phone: only this phone can prove the site is yours. If the phone is lost, broken or reset, your 24 recovery words bring the address back, and a backup file brings back your pages and photos as they were when you saved it. Without them, nobody can give them back to you, not even us.</p>
+  <button class="btn primary" type="button" data-recovery="words" data-t="h.identity.show-my-24-recovery">Show my 24 recovery words</button>
+  <p data-t="h.identity.write-them-on-paper">Write them on paper and keep them where only you can find them. Anyone with these words can take over your address.</p>
+  <button class="btn ghost" type="button" data-recovery="save" data-t="h.identity.save-a-backup-file">Save a backup file (pages and photos too)</button>
+  <p data-th="h.identity.install-pocketweb-then-come"><b>On a new phone:</b> install PocketWeb, then come back here.</p>
+  <button class="btn ghost" type="button" data-recovery="restore-words" data-t="h.identity.restore-with-recovery-words">Restore with recovery words</button>
+  <button class="btn ghost" type="button" data-recovery="restore-file" data-t="h.identity.restore-from-a-backup">Restore from a backup file</button>
+  <details class="key-more"><summary data-t="h.identity.your-site-s-id">Your site’s ID</summary><p data-t="h.identity.not-secret-other-sites">Not secret. Other sites use it to check that pages really come from your phone.</p><code id="identity-key"></code><button class="btn ghost" id="identity-copy" type="button" data-t="h.identity-copy">Copy</button></details>
+  <button class="btn ghost" id="identity-close" type="button" data-t="h.identity-close">Close</button>
+</div>
+<div class="id-sheet card-s" id="rename-sheet" role="dialog" aria-labelledby="rename-title" hidden>
+  <h2 id="rename-title" data-t="h.rename-title">Name of your site</h2>
+  <p data-t="h.rename-sheet.shown-at-the-top">Shown at the top of every page, exactly as you write it.</p>
+  <form id="rename-form"><input id="rename-input" type="text" maxlength="60" autocomplete="off" aria-label="Name of your site" aria-describedby="rename-count" data-ta="aria-label:h.rename-input.rename-input-label"><p class="field-count" id="rename-count" aria-live="polite"></p>
+    <label for="rename-mark" data-t="h.rename-form.the-sign-before-the">The sign before the name</label><input id="rename-mark" type="text" maxlength="12" autocomplete="off" aria-describedby="rename-mark-note"><p class="field-note" id="rename-mark-note" data-t="h.rename-mark-note">✳ until you change it: type one letter, sign or emoji, or leave it empty for none.</p>
+    <button class="btn primary" type="submit" data-t="h.rename-form.save">Save</button></form>
+  <button class="btn ghost" id="rename-cancel" type="button" data-t="h.rename-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s" id="lang-sheet" role="dialog" aria-labelledby="lang-title" hidden>
+  <h2 id="lang-title" data-t="h.lang-title">Language</h2>
+  <p data-t="h.lang-note">The words of this app. Each site keeps its own language; you set it where you publish the site.</p>
+  <div class="lang-choices" role="radiogroup" aria-labelledby="lang-title">
+    <button type="button" role="radio" aria-checked="false" data-lang-choice="" data-t="h.lang-phone">Same as my phone</button>
+    <button type="button" role="radio" aria-checked="false" data-lang-choice="en" lang="en" translate="no">English</button>
+    <button type="button" role="radio" aria-checked="false" data-lang-choice="de" lang="de" translate="no">Deutsch</button>
+  </div>
+  <button class="btn ghost" id="lang-cancel" type="button" data-t="h.rename-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s" id="host-sheet" role="dialog" aria-labelledby="host-title" hidden>
+  <h2 id="host-title" data-t="h.host-title">Where my site is hosted</h2>
+  <p data-t="h.host-sheet.about">Your site is on this phone. A host gives it an address and passes it on to visitors. You can change hosts at any time; your site, posts and followers come with you.</p>
+  <p class="id-state" id="host-now"></p>
+  <p id="host-who"></p>
+  <form id="host-form"><label for="host-input" data-t="h.host-form.other">Move to another host</label><input id="host-input" type="text" inputmode="url" maxlength="200" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="host.example" data-ta="placeholder:h.host-input.example"><button class="btn ghost" id="host-look" type="submit" data-t="h.host-look">Look it up</button></form>
+  <div id="host-offer" hidden><p id="host-said"></p><button class="btn primary" id="host-go" type="button"></button></div>
+  <p id="host-note" role="status"></p>
+  <form id="domain-form"><label for="domain-input" data-t="h.domain-form.own">Your own domain</label><p data-t="h.domain-form.about">If you own a domain like anna.de, it can lead to your site. It stays yours at every host.</p><input id="domain-input" type="text" inputmode="url" maxlength="200" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="anna.de" data-ta="placeholder:h.domain-input.example"><button class="btn ghost" id="domain-check" type="submit" data-t="h.domain-check">Use this domain</button></form>
+  <div id="domain-records" hidden></div>
+  <p id="domain-note" role="status"></p>
+  <button type="button" class="linkish" id="domain-drop" data-t="h.domain-drop" hidden>Stop using this domain</button>
+  <button class="btn ghost" id="host-cancel" type="button" data-t="h.host-cancel">Close</button>
+</div>
+<div class="id-sheet card-s" id="helper-sheet" role="dialog" aria-labelledby="helper-title" hidden>
+  <h2 id="helper-title" data-t="h.helper-title">Writing helper</h2>
+  <p data-t="h.helper-sheet.everything-in-pocketweb-works">Everything in PocketWeb works without one: you tap words to change them and use + to add. A writing helper is an AI service of your choice that can also write or change texts for you when you ask in your own words. Setting one up needs an address and a key from that service.</p>
+  <button class="btn primary" id="helper-open" type="button" data-t="h.helper-open">Set up a writing helper</button>
+  <button class="btn ghost" id="helper-cancel" type="button" data-t="h.helper-cancel">Not now</button>
+</div>
+<div class="id-sheet card-s" id="caption-sheet" role="dialog" aria-labelledby="caption-title" hidden>
+  <h2 id="caption-title" data-t="h.caption-title">Caption</h2>
+  <p data-t="h.caption-sheet.a-few-words-under">A few words under this photo, also in the large view. It also tells people who cannot see the photo what is in it. Leave it empty for none.</p>
+  <form id="caption-form"><input id="caption-input" type="text" maxlength="300" autocomplete="off" aria-label="Caption" data-ta="aria-label:h.caption-input.caption-input-label"><button class="btn primary" type="submit" data-t="h.caption-form.save">Save</button></form>
+  <button class="btn ghost" id="caption-cancel" type="button" data-t="h.caption-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s look-sheet" id="look-sheet" role="dialog" aria-labelledby="look-title" hidden>
+  <h2 id="look-title" data-t="h.look-title">Change the look</h2>
+  <p data-t="h.look-sheet.style">Style</p>
+  <div class="look-grid" id="look-worlds" role="group" aria-label="Style" data-ta="aria-label:h.look-worlds.look-worlds-label"></div>
+  <button class="btn ghost" id="look-again" type="button" data-t="h.look-again" hidden>Mix it again</button>
+  <details class="look-more"><summary data-t="h.look-sheet.extras">Effects and stickers</summary><div class="look-list" id="look-extras"></div></details>
+  <p data-t="h.look-sheet.colours">Colours</p>
+  <div class="look-grid" id="look-colors" role="group" aria-label="Colours" data-ta="aria-label:h.look-colors.look-colors-label"></div>
+  <p data-t="h.look-sheet.layout">Layout</p>
+  <div class="look-list" id="look-layouts" role="group" aria-label="Layout" data-ta="aria-label:h.look-layouts.look-layouts-label"></div>
+  <button class="btn ghost" id="look-close" type="button" data-t="h.look-close">Done</button>
+</div>
+<div class="id-sheet card-s" id="post-sheet" hidden>
+  <h2 data-t="h.post-sheet.new-post">New post</h2>
+  <p id="post-count"></p>
+  <div class="post-mine" id="post-mine-box" hidden><small data-t="h.post-mine-box.your-last-posts">Your last posts</small><ul id="post-mine"></ul></div>
+  <div class="post-thumbs" id="post-thumbs"></div>
+  <form id="post-form">
+    <input id="post-title" maxlength="70" placeholder="Title (optional)" aria-label="Post title (optional)" autocomplete="off" data-ta="aria-label:h.post-title.post-title-label;placeholder:h.post-title.title-optional">
+    <textarea id="post-caption" rows="4" maxlength="480" placeholder="Write something" aria-label="Post text" data-ta="aria-label:h.post-caption.post-caption-label;placeholder:h.post-caption.write-something"></textarea>
+    <button class="btn primary" id="post-send" type="submit" data-t="h.post-send">Post</button>
+  </form>
+  <button class="btn ghost" id="post-add" type="button" data-t="h.post-add">Add photos or video</button>
+  <button class="btn ghost" id="post-cancel" type="button" data-t="h.post-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s fpost-sheet" id="fpost-sheet" role="dialog" aria-labelledby="fpost-title" hidden>
+  <small class="fwho" id="fpost-who"></small>
+  <h2 id="fpost-title"></h2>
+  <div class="fpost-photos" id="fpost-photos"></div>
+  <p class="fpost-text" id="fpost-text"></p>
+  <div class="dbtns" id="fpost-acts"></div>
+  <button class="linkish" id="fpost-site" type="button" data-t="h.fpost-site">Open on the site</button>
+  <button class="btn ghost" id="fpost-close" type="button" data-t="h.fpost-close">Close</button>
+</div>
+<div class="id-sheet card-s" id="sign-sheet" hidden>
+  <h2 id="sign-head" data-t="h.sign-head">Sign a guestbook</h2>
+  <blockquote class="sign-reply" id="sign-reply" hidden></blockquote>
+  <p id="sign-as"></p>
+  <form id="sign-form">
+    <textarea id="sign-text" rows="3" maxlength="500" placeholder="Write a note" aria-label="Note" data-ta="aria-label:h.sign-text.sign-text-label;placeholder:h.sign-text.write-a-note"></textarea>
+    <button class="btn primary" id="sign-send" type="submit" data-t="h.sign-send">Sign</button>
+  </form>
+  <button class="btn ghost" id="sign-cancel" type="button" data-t="h.sign-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s" id="knock-sheet" hidden>
+  <h2 data-t="h.knock-sheet.knock-on-a-site">Knock on a site</h2>
+  <p id="knock-as"></p>
+  <button class="btn primary" id="knock-send" type="button" data-t="h.knock-send">Knock</button>
+  <button class="btn ghost" id="knock-cancel" type="button" data-t="h.knock-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s" id="terms-sheet" role="dialog" aria-labelledby="terms-head" hidden>
+  <h2 id="terms-head" data-t="h.terms-head">Before your site goes online</h2>
+  <p data-t="h.terms-sheet.public">Everyone can see what you publish. These are not allowed on PocketWeb:</p>
+  <ul class="terms-list"><li data-t="h.terms-sheet.scam">scams, phishing and malware</li><li data-t="h.terms-sheet.fake">pretending to be another person or company</li><li data-t="h.terms-sheet.hate">harassment, threats and hate</li><li data-t="h.terms-sheet.sex">sexual content and glorified violence</li><li data-t="h.terms-sheet.illegal">anything illegal</li></ul>
+  <p data-t="h.terms-sheet.removed">Anyone can report a site, and a site that breaks the rules can be removed.</p>
+  <p class="terms-links"><button class="linkish" id="terms-read" type="button" data-terms="" data-t="h.terms-read">Read all the rules</button>
+  <button class="linkish" id="terms-privacy" type="button" data-t="h.privacy-btn">Privacy policy</button></p>
+  <button class="btn primary" id="terms-ok" type="button" data-t="h.terms-ok">I agree</button>
+  <button class="btn ghost" id="terms-cancel" type="button" data-t="h.terms-cancel">Not now</button>
+</div>
+<div class="id-sheet card-s" id="report-sheet" role="dialog" aria-labelledby="report-head" hidden>
+  <h2 id="report-head"></h2>
+  <p id="report-what"></p>
+  <label class="report-row" id="report-why"><span data-t="h.report-why">What is wrong?</span><select id="report-reason"><option value="scam" data-t="h.report-reason.scam">Scam or phishing</option><option value="impersonation" data-t="h.report-reason.fake">Pretends to be someone else</option><option value="harassment" data-t="h.report-reason.hate">Harassment or hate</option><option value="illegal" data-t="h.report-reason.illegal">Illegal content</option><option value="other" data-t="h.report-reason.other">Something else</option></select></label>
+  <textarea id="report-note" rows="3" maxlength="400" aria-label="What should we know?" placeholder="What should we know?" data-ta="aria-label:h.report-note;placeholder:h.report-note"></textarea>
+  <label class="dswitch" id="report-block-row"><input type="checkbox" id="report-block" checked><span data-t="h.report-block">Also block this site. It is not told.</span></label>
+  <button class="btn primary" id="report-send" type="button" data-t="h.report-send">Send report</button>
+  <button class="btn" id="report-only-block" type="button" data-t="h.report-only-block">Only block</button>
+  <button class="btn ghost" id="report-cancel" type="button" data-t="h.report-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s" id="follow-sheet" hidden>
+  <h2 data-t="h.follow-sheet.follow-a-site">Follow a site</h2>
+  <p id="follow-as"></p>
+  <p id="follow-why"></p>
+  <button class="btn primary" id="follow-send" type="button" data-t="h.follow-send">Tell them it is me</button>
+  <button class="btn" id="follow-quiet" type="button" data-t="h.follow-quiet">Follow without saying</button>
+  <button class="btn ghost" id="follow-cancel" type="button" data-t="h.follow-cancel">Cancel</button>
+</div>
+<div class="id-sheet card-s rows-sheet" id="rows-sheet" role="dialog" aria-labelledby="rows-title" hidden>
+  <h2 id="rows-title" data-t="h.rows-title">Edit rows</h2>
+  <p id="rows-help"></p>
+  <form id="rows-form">
+    <div id="rows-fields"></div>
+    <p id="rows-error" role="alert" hidden></p>
+    <button class="btn ghost" id="rows-add" type="button" data-t="h.rows-add">Add a row</button>
+    <button class="btn primary" id="rows-save" type="submit" data-t="h.rows-save">Save</button>
+  </form>
+  <button class="btn ghost" id="rows-cancel" type="button" data-t="h.rows-cancel">Cancel</button>
+</div>
+<div class="poster" id="poster" role="dialog" aria-label="QR poster" hidden data-ta="aria-label:h.poster.poster-label">
+  <div class="poster-tabs" id="poster-tabs" hidden><button type="button" id="poster-web" data-t="h.poster-web">Public address</button><button type="button" id="poster-wifi" data-t="h.poster-wifi">On this Wi-Fi</button></div>
+  <canvas id="poster-canvas" width="1080" height="1620"></canvas>
+  <div class="poster-bar"><button type="button" id="poster-share" data-t="h.poster-share">Share image</button><button type="button" id="poster-close" data-t="h.poster-close">Close</button></div>
+</div>
+<!-- Messages in one stack: at the bottom, or at the top while a sheet is up, and a sheet always stops below them (app.js sheets()). -->
+<div class="notices" id="notices">
+<button type="button" class="banner" id="banner" hidden></button>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="error-toast" id="error-toast" role="alert" hidden>
+  <div class="error-head"><b data-t="h.error-toast.note">Note</b><button type="button" id="error-copy" data-t="h.error-copy">Copy</button><button type="button" id="error-dismiss" aria-label="Dismiss messages" data-t="h.error-dismiss" data-ta="aria-label:h.error-dismiss.error-dismiss-label">Dismiss</button></div>
+  <p id="error-message"></p>
+</div>
+</div>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/de.js"></script>
+<script src="progress.js"></script>
+<script src="draft.js"></script>
+<script src="design.js"></script>
+<script src="content.js"></script>
+<script src="presets.js"></script>
+<script src="retro.js"></script>
+<script src="kits.de.js"></script>
+<script src="kits.js"></script>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

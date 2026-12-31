@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { webcrypto } from 'node:crypto';
+import handler, { canonical, verify, isMetadataOnly } from '../src/index.js';
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+const hex = bytes => Buffer.from(bytes).toString('hex');
+test('signature works; tampering and expiry fail', async () => {
+ const pair = await crypto.subtle.generateKey('Ed25519', true, ['sign','verify']);
+ const now = Math.floor(Date.now()/1000);
+ const record = {public_key:hex(await crypto.subtle.exportKey('raw',pair.publicKey)),sequence:1,issued:now,expires:now+3600,direct:'https://example.org/',onion:'',signature:''};
+ record.signature=hex(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(canonical(record))));
+ assert.equal((await verify(record))?.length,64);
+ assert.equal(await verify({...record,direct:'https://evil.example/'}),null);
+ assert.equal(await verify({...record,sequence:0}),null);
+ assert.equal(await verify({...record,expires:now+30000}),null);
+ const id=await verify(record);
+ const listed={...record,direct:'https://pocketweb.party/s/'+id+'/',signature:''};
+ listed.signature=hex(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(canonical(listed))));
+ assert.equal(await verify(listed),id);
+ const spoof={...listed,direct:'https://pocketweb.party/s/'+'ab'.repeat(32)+'/',signature:''};
+ spoof.signature=hex(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(canonical(spoof))));
+ assert.equal(await verify(spoof),null);
+ assert.equal(await verify({...record,direct:'https://10.0.2.15/'}),null);
+});
+
+test('strict metadata boundary: never accept or store site content', async () => {
+ const pair=await crypto.subtle.generateKey('Ed25519',true,['sign','verify']);
+ const now=Math.floor(Date.now()/1000);
+ const record={public_key:hex(await crypto.subtle.exportKey('raw',pair.publicKey)),sequence:1,issued:now,expires:now+3600,direct:'https://example.org/',onion:'',signature:''};
+ record.signature=hex(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(canonical(record))));
+ assert.ok(isMetadataOnly(record));
+ assert.equal(await verify({...record,html:'<h1>Private page</h1>'}),null);
+ assert.equal(await verify({...record,media:'base64-image-data'}),null);
+ const post=await handler.fetch(new Request('https://registry.example/v1/register',{method:'POST',body:JSON.stringify({...record,content:'do not save'})}),{});
+ assert.equal(post.status,400);
+ const upload=await handler.fetch(new Request('https://registry.example/v1/upload',{method:'POST',body:'secret page bytes'}),{});
+ assert.equal(upload.status,405);
+ const health=await (await handler.fetch(new Request('https://registry.example/health'),{})).json();
+ assert.equal(health.stores_website_content,false);
+});

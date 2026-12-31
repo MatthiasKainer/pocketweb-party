@@ -1,0 +1,49 @@
+# The relay at pocketweb.party. To run your own, use wrangler.toml or docker/ instead.
+# Deployed with `npm run deploy:party`. Pages stay on the phone.
+name = "pocketweb-registry"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[[routes]]
+pattern = "pocketweb.party"
+custom_domain = true
+
+[[routes]]
+pattern = "www.pocketweb.party"
+custom_domain = true
+
+# Short names: <name>.pocketweb.party. Needs one proxied wildcard DNS record, see README.
+[[routes]]
+pattern = "*.pocketweb.party/*"
+zone_name = "pocketweb.party"
+
+[vars]
+RELAY_HOST = "pocketweb.party"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pocketweb-registry"
+database_id = "a596834c-eacd-485b-bfc4-477942db5cad"
+
+# Live socket from the phone. The Worker does not store page bytes.
+[[durable_objects.bindings]]
+name = "PHONE"
+class_name = "PhoneLink"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PhoneLink"]
+
+# Registrations per address per minute.
+[[ratelimits]]
+name = "REGISTER_LIMIT"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+# Nightly: drop directory rows that expired more than a day ago. Hourly: removed sites stop counting for who brought them.
+[triggers]
+crons = ["17 3 * * *", "47 * * * *"]

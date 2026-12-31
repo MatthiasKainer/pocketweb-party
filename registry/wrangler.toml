@@ -1,0 +1,54 @@
+# A PocketWeb relay of your own on Cloudflare: `npm run deploy` (README.md, "Run your own host"). The free plan is enough for a
+# start. Without a domain it runs at its *.workers.dev address, with long links only.
+name = "pocketweb-host"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+# With a domain of your own on Cloudflare: take the # off, and put your domain in place of host.example here and in RELAY_HOST.
+# Short names (anna.host.example) also need a proxied DNS record: type AAAA, name *, content 100::
+#[[routes]]
+#pattern = "host.example"
+#custom_domain = true
+#
+#[[routes]]
+#pattern = "*.host.example/*"
+#zone_name = "host.example"
+
+[vars]
+# The address of this relay, and who runs it: people see that before they bring their site here.
+RELAY_HOST = ""
+RELAY_OPERATOR = ""
+# An email or https address for questions and reports.
+RELAY_CONTACT = ""
+# An https address with your own rules and legal notice. Empty: the built-in page.
+RELAY_RULES = ""
+# "on": sites may bring a domain of their own. Needs Cloudflare for SaaS, see README.md.
+OWN_DOMAINS = "off"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pocketweb-host"
+# `npm run deploy` makes the database and writes its id here.
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# The open connection from each phone. The Worker does not store pages.
+[[durable_objects.bindings]]
+name = "PHONE"
+class_name = "PhoneLink"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PhoneLink"]
+
+# Registrations per address per minute.
+[[ratelimits]]
+name = "REGISTER_LIMIT"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+[triggers]
+crons = ["17 3 * * *", "47 * * * *"]

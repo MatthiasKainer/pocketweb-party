@@ -1,0 +1,41 @@
+{
+ "worlds": [
+  {"id":"homepage","label":"90s homepage","about":"1990s personal homepage: starry night, rainbow lines, centred, loud","voice":"an excited 1990s personal homepage: Welcome to my page!!! ~*~ lots of exclamation marks, thanks for stopping by","themes":["starry","bubblegum","limeade"],
+   "mixes":[{"heading":"rainbow","stickers":"web","divider":"rainbow","effect":"none"},{"heading":"blink","stickers":"space","divider":"stars","effect":"stars"},{"heading":"fire","stickers":"web","divider":"fire","trail":"sparkles"},{"heading":"wordart","stickers":"cute","divider":"rainbow","trail":"rainbow"}]},
+  {"id":"profile","label":"2005 profile page","about":"mid-2000s profile page: two columns of boxes with coloured title bars, glitter","voice":"a mid-2000s profile page: chatty, lower case, xoxo, about me and who I'd like to meet","themes":["bubblegum","scene","y2kpink"],
+   "mixes":[{"heading":"glitter","stickers":"hearts","divider":"hearts","trail":"hearts","pattern":"hearts"},{"heading":"neon","stickers":"music","divider":"dots","effect":"stars","pattern":"zebra"},{"heading":"blink","stickers":"cute","divider":"hearts","effect":"hearts"}]},
+  {"id":"desktop","label":"Old computer desktop","about":"old computer desktop: every section is a grey window with a title bar, task bar at the bottom","voice":"an old computer: short, dry, like system messages and file names","themes":["tealdesk","plumdesk"],
+   "mixes":[{"heading":"none","stickers":"office","divider":"none"},{"heading":"none","stickers":"games","divider":"none","trail":"sparkles"},{"heading":"none","stickers":"web","divider":"none","pattern":"clouds"}]},
+  {"id":"pets","label":"Virtual pet world","about":"early 2000s virtual pet world for children: sky, clouds, bubbly bright signs","voice":"a cheerful virtual pet world for children: come and meet, explore the land","themes":["petland","petforest","crayon"],
+   "mixes":[{"heading":"wordart","stickers":"creatures","divider":"waves","effect":"bubbles","pattern":"clouds"},{"heading":"wave","stickers":"cute","divider":"stars","effect":"butterflies","pattern":"clouds"},{"heading":"rainbow","stickers":"creatures","divider":"rainbow","trail":"hearts","pattern":"dots"}]},
+  {"id":"scene","label":"Scene kid","about":"2006 scene and emo page: black with hot pink, zebra stripes, skulls, tilted boxes","voice":"a 2006 scene kid page: dramatic, xXx, short lines, loud feelings about music","themes":["scene","scenelime"],
+   "mixes":[{"heading":"glitter","stickers":"spooky","divider":"hearts","trail":"hearts","pattern":"zebra"},{"heading":"glitch","stickers":"music","divider":"stars","effect":"hearts","pattern":"checker"},{"heading":"neon","stickers":"spooky","divider":"hazard","effect":"bats","pattern":"zebra"}]},
+  {"id":"hacker","label":"Hacker terminal","about":"hacker terminal: glowing green or amber text on black, falling code, scan lines","voice":"a hacker terminal: terse, lower case, access granted, commands and status lines","themes":["phosphor","amber"],
+   "mixes":[{"heading":"glitch","stickers":"none","divider":"dots","effect":"code"},{"heading":"neon","stickers":"none","divider":"hazard","effect":"code","trail":"sparkles"}]},
+  {"id":"vapor","label":"Vaporwave","about":"vaporwave dream: purple and pink sunset, neon grid, chrome letters","voice":"vaporwave: dreamy, spaced out, nostalgic for a mall that never closed","themes":["vapor","sunsetmall"],
+   "mixes":[{"heading":"chrome","stickers":"music","divider":"dots","effect":"none"},{"heading":"neon","stickers":"sea","divider":"waves","effect":"stars"},{"heading":"glitch","stickers":"web","divider":"rainbow","trail":"rainbow"}]},
+  {"id":"arcade","label":"Game portal","about":"browser game portal: dark grey and orange, big tiles, ratings, action","voice":"a browser game portal: punchy, play now, level up, new every week","themes":["arcade","skingold"],
+   "mixes":[{"heading":"fire","stickers":"games","divider":"hazard","effect":"none"},{"heading":"wordart","stickers":"games","divider":"fire","effect":"fire"},{"heading":"glitch","stickers":"spooky","divider":"hazard","trail":"sparkles"}]},
+  {"id":"player","label":"Music player skin","about":"music player skin: metal panels, green LED text, equalizer bars","voice":"a music player: track titles, now playing, side A","themes":["skinblue","skingold"],
+   "mixes":[{"heading":"neon","stickers":"music","divider":"none","effect":"none"},{"heading":"chrome","stickers":"music","divider":"dots","effect":"notes"}]},
+  {"id":"forum","label":"Message board","about":"old message board: compact table rows, blue header bars, signatures","voice":"an old message board: threads, sticky, first post, regulars","themes":["forum","forumrust"],
+   "mixes":[{"heading":"none","stickers":"office","divider":"none"},{"heading":"none","stickers":"creatures","divider":"dots","trail":"sparkles"}]},
+  {"id":"cosmos","label":"The truth is out there","about":"1997 conspiracy or UFO site: black, red and green, typewriter text, hazard stripes, UFOs","voice":"a 1997 conspiracy page: THEY do not want you to read this, breathless, capital letters here and there","themes":["conspiracy","starry"],
+   "mixes":[{"heading":"blink","stickers":"space","divider":"hazard","effect":"ufos"},{"heading":"glitch","stickers":"space","divider":"stars","effect":"ufos","pattern":"starfield"},{"heading":"fire","stickers":"space","divider":"hazard","effect":"stars"}]},
+  {"id":"chrome","label":"Y2K chrome","about":"year 2000 chrome: silver blobs, glossy bubble buttons, future optimism","voice":"the year 2000: the future is here, sleek and optimistic","themes":["y2kchrome","y2kpink"],
+   "mixes":[{"heading":"chrome","stickers":"web","divider":"dots","effect":"bubbles"},{"heading":"wordart","stickers":"sea","divider":"waves","effect":"stars"},{"heading":"glitter","stickers":"hearts","divider":"dots","trail":"sparkles"}]},
+  {"id":"crayon","label":"Crayon drawing","about":"a child's crayon drawing: wobbly boxes on yellow paper, scribbles, sun and flowers","voice":"a child who drew this page: simple happy sentences","themes":["crayon","petforest","limeade"],
+   "mixes":[{"heading":"wave","stickers":"garden","divider":"waves","effect":"butterflies","pattern":"dots"},{"heading":"rainbow","stickers":"garden","divider":"rainbow","effect":"none","pattern":"grid"},{"heading":"none","stickers":"creatures","divider":"waves","effect":"flowers"}]}
+ ],
+ "stickers": {
+  "web":["globe","new","sign","mailbox","flame"],"space":["ufo","alien","planet","rocket","star"],"cute":["rainbow","cat","heart","butterfly","cherry"],
+  "spooky":["skull","bat","ghost","eye","moon"],"music":["note","cassette","cd","bolt","skull"],"games":["gamepad","mushroom","crown","dragon","bolt"],
+  "creatures":["dragon","cat","dog","duck","wizard"],"hearts":["heart","star","cherry","butterfly","crown"],"office":["computer","floppy","mailbox","coffee","cd"],
+  "sea":["dolphin","fish","duck","moon","planet"],"garden":["flower","butterfly","mushroom","rainbow","duck"]
+ },
+ "effects": {
+  "snow":{"mode":"fall","text":"❄","count":18},"stars":{"mode":"twinkle","text":"✦","count":22},"hearts":{"mode":"fall","art":"heart","count":12},"bubbles":{"mode":"rise","text":"○","count":16},
+  "confetti":{"mode":"fall","text":"■","count":22},"code":{"mode":"code","text":"","count":14},"ufos":{"mode":"cross","art":"ufo","count":3},"butterflies":{"mode":"cross","art":"butterfly","count":5},
+  "bats":{"mode":"cross","art":"bat","count":6},"fish":{"mode":"cross","art":"fish","count":6},"flowers":{"mode":"fall","art":"flower","count":10},"notes":{"mode":"rise","art":"note","count":8},"fire":{"mode":"floor","art":"flame","count":14}
+ }
+}

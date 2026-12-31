@@ -1,0 +1,26 @@
+name: PocketWeb
+options:
+  bundleIdPrefix: dev.pocketweb
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: 18.0
+    SWIFT_VERSION: 5.10
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_NSMicrophoneUsageDescription: "Speak website edits"
+    INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Transcribe spoken website changes"
+    INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    CODE_SIGNING_ALLOWED: NO
+targets:
+  PocketWeb:
+    type: application
+    platform: iOS
+    sources: [PocketWeb]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pocketweb.app
+        SWIFT_OBJC_BRIDGING_HEADER: PocketWeb/Bridge.h
+        ARCHS: arm64
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        OTHER_LDFLAGS: $(inherited) -lpocketweb_mobile_core
+        LIBRARY_SEARCH_PATHS: $(inherited) $(SRCROOT)/Rust

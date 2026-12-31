@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108"><defs><mask id="m">
+  <rect width="108" height="108" fill="#000"/>
+  <g transform="translate(54 54) scale(0.062) translate(-512 -520)">
+    <g transform="translate(512 512) scale(1.12) translate(-512 -512)" fill="#fff" stroke="#fff">
+      <g transform="rotate(-9 512 520)">
+        <path d="M436 222a108 108 0 0 1 152 0" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+        <rect x="397" y="286" width="230" height="420" rx="54" fill="#fff"/>
+        <rect x="430" y="320" width="164" height="360" rx="28" fill="#000"/>
+        <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round">
+          <circle cx="512" cy="424" r="44"/>
+          <path d="M468 424h88M512 380c-18 22-18 66 0 88M512 380c18 22 18 66 0 88"/>
+        </g>
+      </g>
+      <path d="M252 528Q252 500 280 500H744Q772 500 772 528V672Q772 772 676 812L548 862Q512 876 476 862L348 812Q252 772 252 672Z" fill="#fff"/>
+    </g>
+  </g>
+</mask></defs>
+<rect width="108" height="108" fill="#000" mask="url(#m)"/></svg>

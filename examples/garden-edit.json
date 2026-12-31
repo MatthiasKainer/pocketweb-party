@@ -1,0 +1,27 @@
+{
+  "schema": "pocketweb.edit.v1",
+  "site_title": "My Garden",
+  "theme": {
+    "background": "#fffde8",
+    "foreground": "#233820",
+    "accent": "#006644",
+    "font": "mono"
+  },
+  "pages": [
+    {
+      "slug": "tomatoes",
+      "title": "Growing Tomatoes",
+      "paragraphs": [
+        "These are my tomato plants.",
+        "The first harvest was in June. They grow best in morning sun."
+      ]
+    },
+    {
+      "slug": "greenhouse",
+      "title": "My Greenhouse",
+      "paragraphs": [
+        "This greenhouse is my favorite place to experiment."
+      ]
+    }
+  ]
+}

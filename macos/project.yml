@@ -1,0 +1,42 @@
+name: PocketWeb
+options:
+  bundleIdPrefix: dev.pocketweb
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+    INFOPLIST_KEY_NSMicrophoneUsageDescription: "Speak website edits"
+    INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Transcribe spoken website changes"
+    INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Add photos from this Mac to your website"
+    INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Reach an Ollama model on your network"
+targets:
+  PocketWeb:
+    type: application
+    platform: macOS
+    sources:
+      - PocketWeb
+    # Ollama on the local network answers over plain http.
+    info:
+      path: PocketWeb/Info.plist
+      properties:
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pocketweb.mac
+        PRODUCT_NAME: PocketWeb
+        SWIFT_OBJC_BRIDGING_HEADER: PocketWeb/Bridge.h
+        LIBRARY_SEARCH_PATHS: $(inherited) $(SRCROOT)/Rust
+        OTHER_LDFLAGS: $(inherited) -lpocketweb_mobile_core -framework Security -framework CoreFoundation
+        ENABLE_HARDENED_RUNTIME: NO
+    postBuildScripts:
+      - name: Bundle the same screens as the phone
+        basedOnDependencyAnalysis: false
+        script: |
+          dest="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/ui"
+          mkdir -p "$dest"
+          cp -R "$SRCROOT/../android/app/src/main/assets/ui/." "$dest/"

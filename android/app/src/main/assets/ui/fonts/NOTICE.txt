@@ -1,0 +1,7 @@
+Font software bundled with the PocketWeb app UI, each under the SIL Open Font License 1.1 (see OFL.txt):
+
+- Fraunces — Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+- Inter — Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- Newsreader — Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+
+OFL.txt carries the Fraunces copyright header. The license terms are the same SIL OFL 1.1 for all three families.

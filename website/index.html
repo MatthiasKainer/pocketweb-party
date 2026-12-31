@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light dark">
+ <meta name="description" content="PocketWeb: a real independent website, hosted and signed from your phone. Make it by talking. Discover the small web.">
+ <title>PocketWeb — your corner of the internet, in your pocket</title>
+ <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+ <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+ <link rel="manifest" href="./manifest.webmanifest">
+ <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+ <a class="skip" href="#content">Skip to content</a>
+ <header class="wrap"><a class="wordmark" href="./" aria-label="PocketWeb home"><img src="./icon.svg" width="32" height="32" alt="">Pocket<em>Web</em></a><nav aria-label="Primary navigation"><a href="#how">How it works</a><a href="#why">Why</a><a href="#status">Status</a><a href="https://github.com/MatthiasKainer/pocketweb-party">Source</a></nav></header>
+ <main id="content">
+   <section class="hero wrap">
+     <p class="eyebrow">An independent web for everyone</p>
+     <h1>Own a little<br><em>corner of the internet.</em></h1>
+     <p class="lead">A website that lives on your phone. Tell it what to say, link to your friends, publish when you're ready. No social platform required.</p>
+     <p id="from" hidden>Someone showed you PocketWeb. Once you have the app, <a id="from-open" href="#">open it here</a> to say thanks.</p>
+     <div class="actions"><a class="primary" href="#how">See how it works</a><a class="secondary" href="https://github.com/MatthiasKainer/pocketweb-party">Explore the project</a></div>
+     <div class="browser" aria-label="Example of a personal website"><div class="browser-bar"><span class="dots" aria-hidden="true">● ● ●</span><span>your-garden.pocketweb</span><span>↗</span></div><article class="browser-content"><small>HOME · ABOUT · LINKS</small><h2>Welcome to my garden.</h2><p>Notes from my greenhouse. Tomatoes, tiny experiments, and occasional surprises.</p><p><a href="#why">← A web made of people</a></p></article></div>
+   </section>
+   <section class="section alternate" id="how"><div class="wrap"><p class="eyebrow">Three simple steps</p><h2>Speak. Preview. Publish.</h2><div class="steps"><article><span class="number">01</span><h3>Just describe it</h3><p>“Make me a little website about the things I grow.” Use your voice, or type.</p></article><article><span class="number">02</span><h3>Make it yours</h3><p>See a preview. Change colors, pages, and words. Nothing is published without your say-so.</p></article><article><span class="number">03</span><h3>Share a real link</h3><p>Your phone signs the site. A small directory helps others find it; your content stays yours.</p></article></div></div></section>
+   <section class="section" id="why"><div class="wrap split"><div><p class="eyebrow">Old-school internet, new technology</p><h2>Websites, not feeds.</h2></div><div><p>We miss a web of personal pages, hyperlinks, discovery, and happy accidents. PocketWeb aims to make that possible again with mobile hardware, tiny static sites, on-device AI, cryptographic identity, and open formats.</p><p>There is no central database of your posts. The optional Cloudflare registry stores only short-lived signed connection addresses — not your content.</p><p>Wander and a local search index bring back the feeling of exploring the web.</p></div></div></section>
+   <section class="section dark" id="status"><div class="wrap"><p class="eyebrow">Developer preview</p><h2>Help us make it real.</h2><p>We have Rust code, an Android/iOS app foundation, signed publishing, a discovery registry, and a fallback route through Tor. The phone apps and always-on connectivity still need device testing. iOS background hosting is limited by the operating system.</p><p>No downloadable public app is available yet. The source code is open, and anyone can run a host of their own.</p><a class="outline" href="https://github.com/MatthiasKainer/pocketweb-party">See the GitHub repository</a></div></section>
+ </main>
+ <footer class="wrap"><p>PocketWeb · Small sites. Big ownership.</p><p>Independent HTML · RSS · Rust · Pfusch · Wander</p></footer>
+<script>
+// A site's "Make your own" link says which site it was clicked on; the app is told, once it is installed, with pocketweb://brought?by=<id>.
+(function(){var m=/[?&]from=([0-9a-f]{64})(?:&|$)/.exec(location.search);if(!m)return;document.getElementById('from').hidden=false;document.getElementById('from-open').href='pocketweb://brought?by='+m[1]})();
+</script>
+</body></html>

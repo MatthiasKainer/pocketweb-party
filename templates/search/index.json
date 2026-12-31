@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "title": "My PocketWeb",
+      "url": "/",
+      "description": "A personal website, published from my own device.",
+      "source": "local"
+    },
+    {
+      "title": "About this pocket website",
+      "url": "/about.html",
+      "description": "Made from plain HTML and signed publishing identity.",
+      "source": "local"
+    },
+    {
+      "title": "IndieWeb",
+      "url": "https://indieweb.org/",
+      "description": "A community of independent website publishers",
+      "source": "curated"
+    },
+    {
+      "title": "Wander",
+      "url": "https://susam.net/wander/",
+      "description": "A decentralized console for discovering the small web",
+      "source": "curated"
+    },
+    {
+      "title": "Wiby",
+      "url": "https://wiby.me/",
+      "description": "A search engine for the small web",
+      "source": "curated"
+    }
+  ]
+}

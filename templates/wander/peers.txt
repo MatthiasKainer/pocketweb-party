@@ -1,0 +1,2 @@
+# Add URLs of trusted public Wander consoles, one per line.
+https://susam.net/wander/

@@ -1,0 +1,41 @@
+name: Android setup
+description: Java, Gradle, the Android SDK and the site engine for 64-bit phones. Used by Checks and Release app.
+inputs:
+  gservice-json:
+    description: The Firebase configuration (secret GSERVICE_JSON). Without it the app builds, but has no push.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.12'
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: aarch64-linux-android
+    - name: Install the Android packages
+      shell: bash
+      run: |
+        SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+        MANAGER="$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print -quit)"
+        test -n "$MANAGER" || { echo "No sdkmanager in $SDK/cmdline-tools" >&2; exit 1; }
+        yes | "$MANAGER" --sdk_root="$SDK" --licenses > /dev/null || true
+        "$MANAGER" --sdk_root="$SDK" --install 'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+        echo "SDK=$SDK" >> "$GITHUB_ENV"
+        echo "ANDROID_NDK_HOME=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
+    - name: Build the site engine for the phone
+      shell: bash
+      run: |
+        export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang"
+        cargo build --release --manifest-path mobile-core/Cargo.toml --target aarch64-linux-android
+        mkdir -p android/app/src/main/jniLibs/arm64-v8a
+        cp mobile-core/target/aarch64-linux-android/release/libpocketweb_mobile_core.so android/app/src/main/jniLibs/arm64-v8a/
+    - name: Add the push configuration when there is one
+      shell: bash
+      env:
+        GSERVICE_JSON: ${{ inputs.gservice-json }}
+      run: if [ -n "$GSERVICE_JSON" ]; then printf '%s' "$GSERVICE_JSON" > android/app/google-services.json; fi

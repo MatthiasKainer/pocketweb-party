@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>My PocketWeb</title>
+<description>Independent publishing from my pocket</description>
+<link>https://example.org/</link>
+<item><title>My corner of the web</title><link>https://example.org/</link>
+<guid>urn:pocketweb:welcome</guid><description>Welcome to the small web.</description></item>
+</channel></rss>

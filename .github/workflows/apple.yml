@@ -1,0 +1,72 @@
+name: Apple builds
+# Started by hand only: Apple machines are expensive. Unsigned test builds.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Which app'
+        type: choice
+        options: [mac, ios, both]
+        default: mac
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: Mac app
+    if: inputs.app != 'ios'
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Build the site engine for Mac
+        run: |
+          cargo build --release --manifest-path mobile-core/Cargo.toml --target aarch64-apple-darwin
+          cargo build --release --manifest-path mobile-core/Cargo.toml --target x86_64-apple-darwin
+          mkdir -p macos/Rust
+          lipo -create \
+            mobile-core/target/aarch64-apple-darwin/release/libpocketweb_mobile_core.a \
+            mobile-core/target/x86_64-apple-darwin/release/libpocketweb_mobile_core.a \
+            -output macos/Rust/libpocketweb_mobile_core.a
+      - name: Create the Xcode project
+        run: |
+          brew install xcodegen
+          cd macos && xcodegen generate
+      - name: Build the app
+        run: |
+          xcodebuild -project macos/PocketWeb.xcodeproj -scheme PocketWeb -configuration Release -sdk macosx CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=- -derivedDataPath macos/DerivedData build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketweb-macos
+          path: macos/DerivedData/Build/Products/Release/PocketWeb.app
+          if-no-files-found: error
+
+  ios:
+    name: iOS simulator app
+    if: inputs.app != 'mac'
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+      - name: Build Rust staticlib for iOS Simulator
+        run: |
+          cargo build --release --manifest-path mobile-core/Cargo.toml --target aarch64-apple-ios-sim
+          mkdir -p ios/Rust
+          cp mobile-core/target/aarch64-apple-ios-sim/release/libpocketweb_mobile_core.a ios/Rust/
+      - name: Create Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Build unsigned simulator app
+        run: |
+          xcodebuild -project ios/PocketWeb.xcodeproj -scheme PocketWeb -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 EXCLUDED_ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO -derivedDataPath ios/DerivedData build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketweb-ios-simulator
+          path: ios/DerivedData/Build/Products/Debug-iphonesimulator/PocketWeb.app
+          if-no-files-found: error

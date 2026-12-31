@@ -1,0 +1,25 @@
+{
+  "name": "pocketweb-registry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "node cf-setup.mjs",
+    "deploy:party": "node cf-setup.mjs --config party.wrangler.toml",
+    "tail": "wrangler tail",
+    "tail:party": "wrangler tail --config party.wrangler.toml",
+    "name": "node names.mjs",
+    "name:party": "node names.mjs --config party.wrangler.toml"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "RELAY_HOST": { "description": "The address of this relay, like host.example. Leave it empty to use the *.workers.dev address." },
+      "RELAY_OPERATOR": { "description": "Your name: people see who runs this relay before they bring their site here." },
+      "RELAY_CONTACT": { "description": "An email or https address for questions and reports." }
+    }
+  }
+}

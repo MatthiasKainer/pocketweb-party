@@ -1,0 +1,20 @@
+{
+	on_demand_tls {
+		# Only for the relay itself, short names that are taken and domains of its sites.
+		ask http://relay:8080/v1/host-ok
+	}
+}
+
+https:// {
+	tls {
+		on_demand
+	}
+	# Paths and headers of the runtime itself, never of a visitor.
+	respond /cdn-cgi/* 404
+	reverse_proxy relay:8080 {
+		header_up -MF-*
+		header_up CF-Connecting-IP {remote_host}
+		# Pages and videos are passed on as they come from the phone.
+		flush_interval -1
+	}
+}

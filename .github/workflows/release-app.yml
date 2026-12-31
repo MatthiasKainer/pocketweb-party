@@ -1,0 +1,74 @@
+name: Release app
+# Started by hand: builds the signed bundle for Google Play and, on request, sends it to the internal test track.
+# Secrets: PLAY_UPLOAD_KEYSTORE (the upload key, base64), PLAY_UPLOAD_PROPERTIES (storePassword, keyAlias, keyPassword),
+# GSERVICE_JSON (push), and for sending PLAY_SERVICE_ACCOUNT_JSON (a service account with release rights in the Play Console).
+# Google accepts the very first bundle of an app only through the Play Console. Raise versionCode for every bundle.
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: 'Send it to the internal test track'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-app
+defaults:
+  run:
+    shell: bash
+jobs:
+  bundle:
+    name: Signed bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Everything needed is there
+        env:
+          GSERVICE_JSON: ${{ secrets.GSERVICE_JSON }}
+          PLAY_UPLOAD_KEYSTORE: ${{ secrets.PLAY_UPLOAD_KEYSTORE }}
+          PLAY_UPLOAD_PROPERTIES: ${{ secrets.PLAY_UPLOAD_PROPERTIES }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          SEND: ${{ inputs.send }}
+        run: |
+          for s in GSERVICE_JSON PLAY_UPLOAD_KEYSTORE PLAY_UPLOAD_PROPERTIES; do test -n "${!s}" || { echo "The secret $s is missing" >&2; exit 1; }; done
+          if [ "$SEND" = true ] && [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then echo "Sending needs the secret PLAY_SERVICE_ACCOUNT_JSON" >&2; exit 1; fi
+      - uses: ./.github/actions/android-setup
+        with:
+          gservice-json: ${{ secrets.GSERVICE_JSON }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test what is released
+        run: |
+          npm install --ignore-scripts --prefix tools/sim
+          node --test android/tests/*.cjs
+          cargo test --manifest-path mobile-core/Cargo.toml
+          cd android && gradle :app:testReleaseUnitTest --no-daemon --stacktrace
+      - name: Build the signed bundle
+        env:
+          KEYSTORE: ${{ secrets.PLAY_UPLOAD_KEYSTORE }}
+          PROPERTIES: ${{ secrets.PLAY_UPLOAD_PROPERTIES }}
+        run: |
+          export POCKETWEB_UPLOAD_KEY="$RUNNER_TEMP/upload.properties"
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf '%s\nstoreFile=%s\n' "$PROPERTIES" "$RUNNER_TEMP/upload.jks" > "$POCKETWEB_UPLOAD_KEY"
+          (cd android && gradle :app:bundleRelease --no-daemon --stacktrace)
+          rm "$RUNNER_TEMP/upload.jks" "$POCKETWEB_UPLOAD_KEY"
+          jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab | grep 'jar verified'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketweb-play-bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+      - name: Send it to the internal test track
+        if: inputs.send
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: dev.pocketweb.app
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: internal

@@ -1,0 +1,25 @@
+[package]
+name = "pocketweb"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A phone-hosted, cryptographically verified personal web with Tor fallback, local search, and Wander discovery"
+license = "MIT"
+
+[dependencies]
+axum = "0.7"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+hex = "0.4"
+percent-encoding = "2.3"
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "socks", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

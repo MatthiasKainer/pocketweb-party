@@ -1,0 +1,11 @@
+/* Accessibility rules for every published page: skip link, focus ring, target size, long words, reduced motion. */
+.skip-link{position:absolute;left:8px;top:-100px;z-index:100;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:underline}
+.skip-link:focus{top:8px}
+main:focus{outline:0}
+html:has(body[data-pw-style~="nav-position"]){scroll-padding-top:10rem}
+a:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+nav a{min-height:24px}
+h1,h2,h3,small,.brand,nav a{overflow-wrap:anywhere}
+.media-description{margin:-8px 0 18px;font-size:.9em}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.section-video{color:#fff}

@@ -1,0 +1,25 @@
+# A PocketWeb relay on a server of your own. Copy .env.example to .env, fill it in, then: docker compose up -d
+services:
+  relay:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    restart: unless-stopped
+    environment:
+      RELAY_HOST: ${RELAY_HOST:?set RELAY_HOST in .env}
+      RELAY_OPERATOR: ${RELAY_OPERATOR:-}
+      RELAY_CONTACT: ${RELAY_CONTACT:-}
+      RELAY_RULES: ${RELAY_RULES:-}
+      RELAY_IPS: ${RELAY_IPS:-}
+      SHORT_NAMES: ${SHORT_NAMES:-on}
+      OWN_DOMAINS: ${OWN_DOMAINS:-on}
+      IP_SALT: ${IP_SALT:?set IP_SALT in .env}
+    volumes: [data:/data]
+  # Gets a certificate for each address the relay knows, the first time somebody opens it.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [relay]
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, certificates:/data]
+volumes:
+  data:
+  certificates:
