@@ -818,7 +818,7 @@ class MainActivity:Activity(){
    if(previewSlug!=null)payload.put("pageSlug",previewSlug)
   web.evaluateJavascript("window.__pocket&&__pocket.onProgress&&__pocket.onProgress("+JSONObject.quote(payload.toString())+")",null)
  }
- private fun generate(shellId:String,raw:String,fresh:Boolean,replaceExisting:Boolean,activePage:String,rewriteField:String,selectedSection:Int,interview:JSONObject?=null,polish:Boolean=false,brief:JSONArray?=null,preset:JSONObject?=null,editorContext:JSONObject=JSONObject(),sourcePage:String="",sourcePhotos:JSONArray?=null,template:JSONObject?=null,fill:Boolean=false){
+ private fun generate(shellId:String,raw:String,fresh:Boolean,replaceExisting:Boolean,activePage:String,rewriteField:String,selectedSection:Int,interview:JSONObject?=null,polish:Boolean=false,brief:JSONArray?=null,preset:JSONObject?=null,editorContext:JSONObject=JSONObject(),sourcePage:String="",sourcePhotos:JSONArray?=null,template:JSONObject?=null,fill:Boolean=false,siteName:String=""){
   val request=raw.trim()
   if(request.isEmpty()){
    resolveJs(shellId,JSONObject().put("error",w("m.describeWhatToBuild")))
@@ -961,7 +961,7 @@ class MainActivity:Activity(){
         {noModel=true;throw IllegalStateException(w("m.noHelper"))}
        if(template==null)warning=w("m.geminiNanoIsUnavailable")
        reportGeneration(shellId,1,w("m.preparingABasicOffline"))
-       val output=template?:offlinePlan(request,preset,before)
+       val output=template?:offlinePlan(request,preset,before,siteName)
        currentCoroutineContext().ensureActive()
        reportGeneration(shellId,3,w("m.validatingAndSavingLocally"),output,"home")
        nativeChecked("save",output.toString())
@@ -1045,7 +1045,7 @@ class MainActivity:Activity(){
          saveInterview(article)
         }else if(current==null){
         phone.report(1,w("m.preparingYourWebsiteTemplate"))
-        val created=SiteCreation(phone,request).run(starterPlan(request,preset,before).getJSONObject("plan"),dress=preset==null||listOf("layout","theme","world").all{preset.optString(it).isEmpty()})
+        val created=SiteCreation(phone,request,siteName.isNotEmpty()).run(starterPlan(request,preset,before,siteName).getJSONObject("plan"),dress=preset==null||listOf("layout","theme","world").all{preset.optString(it).isEmpty()})
         rememberStarter(created.plan)
         warning=created.warning
         alreadyApplied=created.unchanged
@@ -1136,18 +1136,18 @@ class MainActivity:Activity(){
    .putString("last_starter_layout",draft.optJSONObject("design")?.optString("layout").orEmpty())
    .putString("last_starter_theme",draft.optString("theme")).apply()
  }
- private fun starterPlan(prompt:String,preset:JSONObject?=null,previous:JSONObject?=null):JSONObject{
+ private fun starterPlan(prompt:String,preset:JSONObject?=null,previous:JSONObject?=null,name:String=""):JSONObject{
   val prefs=getPreferences(MODE_PRIVATE)
   val lastLayout=previous?.optJSONObject("design")?.optString("layout").orEmpty().ifBlank{prefs.getString("last_starter_layout","").orEmpty()}
   val lastTheme=previous?.optString("theme").orEmpty().ifBlank{prefs.getString("last_starter_theme","").orEmpty()}
   val options=JSONObject(preset?.toString()?:"{}")
-   .put("prompt",prompt).put("title",SiteCreationWriter.titleFrom(prompt,w("m.myPocketweb"))).put("seed",kotlin.random.Random.nextInt(0,1000000000))
+   .put("prompt",prompt).put("title",name.ifEmpty{SiteCreationWriter.titleFrom(prompt,w("m.myPocketweb"))}).put("seed",kotlin.random.Random.nextInt(0,1000000000))
    .put("previous_layout",lastLayout).put("previous_theme",lastTheme)
   val starter=nativeJson("starter",options.toString())
   if(!starter.optBoolean("ok"))throw IllegalStateException(starter.optString("error",w("m.couldNotPrepareSite")))
   return starter
  }
- private fun offlinePlan(prompt:String,preset:JSONObject?=null,previous:JSONObject?=null):JSONObject=starterPlan(prompt,preset,previous).getJSONObject("plan")
+ private fun offlinePlan(prompt:String,preset:JSONObject?=null,previous:JSONObject?=null,name:String=""):JSONObject=starterPlan(prompt,preset,previous,name).getJSONObject("plan")
  // A short conversational question is optional; the checklist remains usable offline.
  private fun interviewQuestion(id:String,params:JSONObject){
   val fallback=params.optString("next").take(220)
@@ -1848,7 +1848,7 @@ class MainActivity:Activity(){
    }
    when(method){
     "build","update"->runOnUiThread{
-     generate(id,params.optString("prompt"),method=="build",params.optBoolean("replaceExisting"),params.optString("pageSlug"),params.optString("rewriteField"),params.optInt("selectedSection",-1),preset=params.optJSONObject("preset"),editorContext=params.optJSONObject("editorContext")?:JSONObject(),template=params.optJSONObject("template"),fill=params.optBoolean("fill"))
+     generate(id,params.optString("prompt"),method=="build",params.optBoolean("replaceExisting"),params.optString("pageSlug"),params.optString("rewriteField"),params.optInt("selectedSection",-1),preset=params.optJSONObject("preset"),editorContext=params.optJSONObject("editorContext")?:JSONObject(),template=params.optJSONObject("template"),fill=params.optBoolean("fill"),siteName=params.optString("siteName").trim().take(60))
     }
     "cancel"->runOnUiThread{
      val target=params.optString("requestId")

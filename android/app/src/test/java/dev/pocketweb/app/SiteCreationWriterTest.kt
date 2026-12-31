@@ -25,4 +25,23 @@ class SiteCreationWriterTest {
   assertFalse(prompt.contains("\"site_title\""))
   assertFalse(prompt.contains("\"intro\""))
  }
+ @Test fun aTypedNameIsNotTheModelsToChange(){
+  val starter=JSONObject("""{"title":"Lord Nibbles","pages":[{"slug":"home","title":"Home","sections":[]}]}""")
+  fun title(named:Boolean):String=kotlinx.coroutines.runBlocking{
+   val phone=FakePhone("""{"site_title":"Lord Nibbl","heading":"Hello"}"""){action,input->when(action){
+    "starter_fill"->{
+     val plan=input.getJSONObject("plan");val copy=input.getJSONObject("copy")
+     copy.optString("site_title").takeIf{it.isNotEmpty()}?.let{plan.put("title",it)}
+     JSONObject().put("plan",plan).put("missing",org.json.JSONArray())
+    }
+    else->JSONObject()
+   }}
+   SiteCreation(phone,"a page for my hamster",named).run(starter,dress=false).plan.getString("title")
+  }
+  assertEquals("Lord Nibbles",title(true))
+  assertEquals("Lord Nibbl",title(false))
+ }
+ @Test fun aNameFromTheRequestEndsWithItsFirstLine(){
+  assertEquals("Shop for floppy disks",SiteCreationWriter.titleFrom("a shop for floppy disks\nIt is called: Spookware","My site"))
+ }
 }

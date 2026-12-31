@@ -3397,9 +3397,9 @@
   function runGeneration(words, kind, replacing, context) {
     if (state.historyBusy || state.screen === 'loading' && !state.editError) return;
     context = context || {};
-    state.jobContext = { pageSlug: context.pageSlug || '', rewriteField: context.rewriteField || '', replacing: !!replacing, selectedSection: Number.isInteger(context.selectedSection) ? context.selectedSection : -1, preset: context.preset || {}, fill: !!context.fill, chat: !!context.chat };
+    state.jobContext = { pageSlug: context.pageSlug || '', rewriteField: context.rewriteField || '', replacing: !!replacing, selectedSection: Number.isInteger(context.selectedSection) ? context.selectedSection : -1, preset: context.preset || {}, fill: !!context.fill, chat: !!context.chat, siteName: context.siteName || '' };
     return beginJob(context.rewriteField ? T('load.rewriting') : kind === 'build' ? T('h.load-title') : T('load.updating'), words, async function () {
-      var request = native(kind, { prompt: words, replaceExisting: replacing, fill: !!context.fill, pageSlug: context.pageSlug || '', rewriteField: context.rewriteField || '', selectedSection: Number.isInteger(context.selectedSection) ? context.selectedSection : -1, preset:context.preset||{}, editorContext:kind==='update'?editorContext():{}, template:context.template||undefined });
+      var request = native(kind, { prompt: words, replaceExisting: replacing, fill: !!context.fill, pageSlug: context.pageSlug || '', rewriteField: context.rewriteField || '', selectedSection: Number.isInteger(context.selectedSection) ? context.selectedSection : -1, preset:context.preset||{}, editorContext:kind==='update'?editorContext():{}, siteName: context.siteName || '', template:context.template||undefined });
       state.activeRequest = request.requestId;
       var res = await request;
       if (res.cancelled) return res;
@@ -4839,11 +4839,11 @@
     state.interview=null;saveLocal();hideInterview();
     // The description is used: the first screen's box is empty again.
     $('home-input').value='';
-    if(i.kit){runGeneration(words,'build',i.replacing,{preset:{},template:kitPlan(i.kit,site.name,i.seed)});return;}
+    if(i.kit){runGeneration(words,'build',i.replacing,{preset:{},siteName:site.name,template:kitPlan(i.kit,site.name,i.seed)});return;}
     native('models',{}).then(function(res){
       var preset=chosenPreset();
       // Without a model the site is built from a template that uses the answers; no question about it.
-      runGeneration(words,'build',i.replacing,{preset:preset,template:!res||res.error||res.ready?undefined:siteTemplate(site,preset)});
+      runGeneration(words,'build',i.replacing,{preset:preset,siteName:site.name,template:!res||res.error||res.ready?undefined:siteTemplate(site,preset)});
     });
   }
   function interviewType(){

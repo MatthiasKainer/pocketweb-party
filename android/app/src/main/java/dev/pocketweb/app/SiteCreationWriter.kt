@@ -7,7 +7,7 @@ import org.json.JSONObject
 internal object SiteCreationWriter {
  /** The site's first name, from the request itself, until the model writes one. */
  fun titleFrom(prompt:String,fallback:String):String{
-  var text=prompt.trim()
+  var text=prompt.trim().lineSequence().first()
   text=text.replace(Regex("(?i)^(please\\s+)?(create|build|make|design|write)\\s+(me\\s+)?(a|an|the)\\s+"),"")
   text=text.replace(Regex("(?i)^a\\s+"),"")
   text=text.replace(Regex("[.!?].*$"),"").trim()
@@ -15,12 +15,12 @@ internal object SiteCreationWriter {
   return text.replaceFirstChar{if(it.isLowerCase())it.titlecase() else it.toString()}.take(90)
  }
  private val toys=setOf("badges","stickers","pet","tune")
- fun prompt(request:String,plan:JSONObject,page:JSONObject,only:List<String>?=null,voice:String="",language:String=""):String {
+ fun prompt(request:String,plan:JSONObject,page:JSONObject,only:List<String>?=null,voice:String="",language:String="",named:Boolean=false):String {
   val home=page.optString("slug")=="home"
   val slots=page.optJSONArray("sections")?:JSONArray()
   val example=JSONObject()
   if(only==null){
-   if(home){example.put("site_title","Short site name").put("tagline","Short tagline")}
+   if(home){if(!named)example.put("site_title","Short site name");example.put("tagline","Short tagline")}
    example.put("nav_title",if(home)"Home" else "Short navigation label").put("heading","Page headline").put("intro","One short sentence")
   }else if("intro" in only)example.put("intro","One short sentence")
   val roles=mutableListOf<String>()

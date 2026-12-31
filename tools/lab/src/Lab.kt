@@ -95,8 +95,8 @@ fun main(args:Array<String>){
      withTimeoutOrNull(240_000L){
       val page=job.optString("page","home")
       if(current==null){
-       val options=JSONObject().put("prompt",request).put("title",SiteCreationWriter.titleFrom(request,"My PocketWeb")).put("seed",job.optInt("seed",1))
-       val made=SiteCreation(phone,request).run(phone.native("starter",options.toString()).getJSONObject("plan"),seed=job.optInt("seed",1))
+       val options=JSONObject().put("prompt",request).put("title",job.optString("name").ifEmpty{SiteCreationWriter.titleFrom(request,"My PocketWeb")}).put("seed",job.optInt("seed",1))
+       val made=SiteCreation(phone,request,job.optString("name").isNotEmpty()).run(phone.native("starter",options.toString()).getJSONObject("plan"),seed=job.optInt("seed",1))
        made.warning?.let{out.put("warning",it)}
       }else{
        val direct=if(job.optBoolean("fill"))null else DirectEdits.plan(request,current,page,-1)

@@ -19,6 +19,22 @@ class LookWriterTest{
   // A new site has nothing to keep.
   assertThrows(IllegalArgumentException::class.java){LookWriter.world(JSONObject().put("style","keep"),look,true)}
  }
+ private fun chosen(vararg answers:String)=kotlinx.coroutines.runBlocking{
+  val dressed=JSONObject("""{"title":"Shop","design":{"styles":{"page.world":"hacker","page.effect":"snow"}}}""")
+  LookWriter.choose(FakePhone(*answers),"set the page on fire",look,dressed,false,1).getJSONObject(0)
+ }
+ @Test fun aStyleThatIsThereGoesOnlyWhenThatIsTheWish(){
+  val fire="""{"add":[{"what":"effect","name":"fire"}]}"""
+  val kept=chosen("""{"wish":"fire on page","style":"keep"}""",fire)
+  assertEquals("fire",kept.getString("effect"));assertFalse(kept.has("world"))
+  assertEquals("none",chosen("""{"style":"plain"}""").getString("world"))
+  assertEquals("homepage",chosen("""{"style":"replace"}""","""{"style":"homepage"}""","""{"effect":"stars"}""").getString("world"))
+  // A plain site is a style too.
+  val plain=kotlinx.coroutines.runBlocking{LookWriter.choose(FakePhone("""{"style":"keep"}""",fire),"flames please",look,JSONObject("""{"title":"Shop"}"""),false,1).getJSONObject(0)}
+  assertFalse(plain.has("world"))
+  // An unusable answer is asked for again; it never costs the style.
+  assertFalse(chosen("""{"style":"scene"}""","""{"style":"keep"}""",fire).has("world"))
+ }
  @Test fun additionsAreReadWhereverTheNameStands(){
   for(json in listOf("""{"add":[{"what":"effect","name":"snow"}]}""","""{"add":[{"what":"snow","name":"effect"}]}""","""{"add":[{"what":"snow","name":"snow"}]}""","""{"add":{"what":"effects","name":"falling snow"}}"""))
    assertEquals(json,"snow",add(json).optString("effect"))

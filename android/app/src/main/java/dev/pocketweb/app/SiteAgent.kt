@@ -64,8 +64,8 @@ internal suspend fun <T> askValidated(phone:AgentPhone,instruction:String,stage:
  error("Unreachable repair loop")
 }
 
-/** Writes a new site: the starter owns the structure, the model fills in one page at a time. */
-internal class SiteCreation(private val phone:AgentPhone,private val request:String){
+/** Writes a new site: the starter owns the structure, the model fills in one page at a time. [named]: the person typed the name, so the starter has it and it stays. */
+internal class SiteCreation(private val phone:AgentPhone,private val request:String,private val named:Boolean=false){
  class Created(val plan:JSONObject,val warning:String?,val unchanged:Boolean)
  /** [dress]: the look is still open, so the model may choose one from the request. Without an answer the starter's own look stays. */
  suspend fun run(starter:JSONObject,dress:Boolean=true,seed:Int=Random.nextInt(1_000_000)):Created{
@@ -88,7 +88,7 @@ internal class SiteCreation(private val phone:AgentPhone,private val request:Str
   // required field, layout, slug and section identity.
   suspend fun copyPage(slug:String,fields:List<String>?=null):JSONObject?{
    val page=ToolEditPlanner.pageList(draft).first{it.getString("slug")==slug}
-   val instruction=SiteCreationWriter.prompt(request,draft,page,fields,voice,Tongue.line(request,phone.language))
+   val instruction=SiteCreationWriter.prompt(request,draft,page,fields,voice,Tongue.line(request,phone.language),named)
    return try{
     val answer=AiEditPlanner.extractObject(phone.ask(instruction,timeoutMs=if(fields==null)40_000L else 15_000L))
     // A retry can only fill the still-missing slots, never overwrite
@@ -104,6 +104,7 @@ internal class SiteCreation(private val phone:AgentPhone,private val request:Str
    }
   }
   suspend fun applyCopy(slug:String,copy:JSONObject?):Set<String>{
+   if(named)for(key in listOf("site_title","site_name","title"))copy?.remove(key)
    val result=phone.native("starter_fill",JSONObject().put("plan",draft).put("page",slug).put("copy",copy?:JSONObject()).toString())
    draft=result.getJSONObject("plan")
    val missing=result.getJSONArray("missing")

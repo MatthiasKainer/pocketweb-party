@@ -38,6 +38,30 @@ ${if(creating||now.isEmpty())"" else "The site has the style $now now.\n"}Reques
 JSON only, first the wish in three words, then one name from the list: {"wish":"...","style":"..."}
 """.trim()
  }
+ /**
+  * One wrong answer would cost a site its whole style, and a list of worlds invites one ("fire" sounds like several).
+  * So what happens to the style is asked first, by itself, and the list comes only after "replace".
+  */
+ const val REPLACE="replace"
+ /** [about]: the world the site has, or null for a plain one, which has no style to go back from. */
+ fun fatePrompt(request:String,about:String?):String{
+  val choices="one of $KEEP, ${if(about==null)"calmer" else "plain"}, $REPLACE"
+  return """
+A website has this style: ${about?:"modern and plain"}.
+Its owner asks for something. Does the site keep this style?
+- $KEEP: yes. Something appears on the page, moves over it, is added, removed, or gets wilder. Also whenever the request names no other style. Examples: "hearts falling down", "more glitter", "stop the music"
+${if(about==null)"- calmer: it stays a modern site, only calmer, simpler, warmer or more elegant than now. Example: \"a little less busy\"\n" else "- plain: no, it becomes a normal, modern, serious, simple or elegant site. Example: \"no more playing around, just a tidy page\"\n"}- $REPLACE: no, ${if(about==null)"the whole site gets another look: an era, how websites used to be, a kind of website, a scene" else "it becomes another style that the request describes: an era, a kind of website, a scene"}. Example: "I want it like a comic book"
+Request: $request
+JSON only, first what one sees on the page afterwards, then $choices: {"afterwards":"...","style":"..."}
+""".trim()
+ }
+ fun fate(raw:JSONObject):String=when(raw.optString("style").trim().lowercase().substringBefore(':').trim()){
+  KEEP->KEEP
+  "plain",MODERN->MODERN
+  // A plain site has no style to lose: the list, which has modern on it too, decides.
+  REPLACE,"calmer"->REPLACE
+  else->throw IllegalArgumentException("Choose one name from the list, only the name.")
+ }
  fun world(raw:JSONObject,look:JSONObject,creating:Boolean):String{
   val said=listOf("style","world").firstNotNullOfOrNull{raw.opt(it) as? String}.orEmpty().trim().lowercase()
   val name=said.substringBefore(':').trim()
@@ -142,7 +166,10 @@ JSON only: {"colours":"...","layout":"..."}
  private val decided=listOf("page.world","page.effect","page.trail","page.divider","page.pattern","hero.stickers","heading.effect")
  /** The choice as tool calls, one set_look for a retro one. None: a new site stays the modern site it is. */
  suspend fun choose(phone:AgentPhone,request:String,look:JSONObject,plan:JSONObject,creating:Boolean,seed:Int,page:String?=null,extra:Boolean=false):JSONArray{
-  val world=if(extra)KEEP else askValidated(phone,worldPrompt(request,look,plan,creating,seed),"Look",1,2){world(it,look,creating)}
+  val now=plan.optJSONObject("design")?.optJSONObject("styles")?.optString("page.world").orEmpty()
+  val about=worlds(look).firstOrNull{it.optString("id")==now}?.optString("about")
+  val fate=when{extra->KEEP;creating->REPLACE;else->askValidated(phone,fatePrompt(request,about),"Look",1,2){fate(it)}}
+  val world=if(fate!=REPLACE)fate else askValidated(phone,worldPrompt(request,look,plan,creating,seed),"Look",1,2){world(it,look,creating)}
   if(world==MODERN){
    if(creating)return JSONArray()
    val styles=plan.optJSONObject("design")?.optJSONObject("styles")

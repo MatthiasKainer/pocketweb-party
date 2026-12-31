@@ -1516,6 +1516,7 @@ test('with a model the build request carries the name and the answers, and the m
   assert.equal(h.nodes['content-interview'].hidden, true);
   assert.equal(build.params.template, undefined);
   assert.equal(build.params.prompt, 'It is called: Matthias\nIt is for: My work\nAbout it: I restore old clocks.\nPeople should be able to: Contact me');
+  assert.equal(build.params.siteName, 'Matthias');
 });
 
 test('without a model the template plan carries the name, the about text and the purpose page set, and no model sheet appears', async () => {

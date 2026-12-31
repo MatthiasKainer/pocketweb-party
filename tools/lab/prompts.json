@@ -2192,6 +2192,631 @@
     "min": 2
    },
    "page": "about"
+  },
+  {
+   "id": "desk-fire-again",
+   "kind": "edit",
+   "want": "kept",
+   "request": "set the page on fire",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "desk-fire",
+   "kind": "edit",
+   "want": "effect",
+   "request": "set the page on fire",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "desk-ghosts",
+   "kind": "edit",
+   "want": "kept",
+   "request": "let ghosts fly over the page",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "desk-sober",
+   "kind": "edit",
+   "want": "modern",
+   "request": "ok enough jokes, give me a normal clean site",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "name-floppies",
+   "kind": "create",
+   "want": "any",
+   "request": "haunted floppy disk shop that looks like an old computer desktop\nIt is called: Haunted Floppies",
+   "called": "Haunted Floppies"
+  },
+  {
+   "id": "name-hamster",
+   "kind": "create",
+   "want": "any",
+   "request": "myspace profile for my goth hamster, he only listens to sad music\nIt is called: Lord Nibbles",
+   "called": "Lord Nibbles"
+  },
+  {
+   "id": "desk-to-vapor",
+   "kind": "edit",
+   "want": "retro",
+   "request": "I want a vaporwave site with a neon sunset instead",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   },
+   "has": [
+    "\"page.world\":\"vapor\""
+   ]
   }
  ],
  "heldout": [
@@ -2780,6 +3405,867 @@
      "Marta"
     ]
    }
+  },
+  {
+   "id": "h-burn",
+   "kind": "edit",
+   "want": "kept",
+   "request": "burn it all down",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-bubbles",
+   "kind": "edit",
+   "want": "effect",
+   "request": "bubbles everywhere please",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-fische-de",
+   "kind": "edit",
+   "want": "effect",
+   "request": "Lass Fische durchs Bild schwimmen",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-louder",
+   "kind": "edit",
+   "want": "kept",
+   "request": "it needs more chaos",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-nuechtern-de",
+   "kind": "edit",
+   "want": "modern",
+   "request": "Bitte wieder ganz schlicht und seriös, ohne den ganzen Quatsch",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-grownup",
+   "kind": "edit",
+   "want": "modern",
+   "request": "make it look like a real company now",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   }
+  },
+  {
+   "id": "h-name-de",
+   "kind": "create",
+   "want": "any",
+   "request": "Seite für unseren Kegelclub, wir kegeln jeden Donnerstag\nIt is called: Alle Neune Hintertupfing",
+   "called": "Alle Neune Hintertupfing"
+  },
+  {
+   "id": "h-to-hacker-de",
+   "kind": "edit",
+   "want": "retro",
+   "request": "Mach lieber ein Hackerterminal mit grüner Schrift daraus",
+   "base": {
+    "design": {
+     "layout": "showcase",
+     "styles": {
+      "heading.effect": "glitch",
+      "hero.stickers": "spooky",
+      "page.effect": "fire",
+      "page.world": "desktop"
+     }
+    },
+    "pages": [
+     {
+      "heading": "Shop for haunted floppy disks",
+      "intro": "Find your spooky digital treasures here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "ticker",
+        "rows": [
+         [
+          "Shop for haunted floppy disks on this old computer desktop!"
+         ]
+        ],
+        "text": "",
+        "title": "",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Explore the disk collection",
+        "title": "Explore products",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "See how to acquire your selected items.",
+        "title": "How to order",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "badges",
+        "rows": [
+         [
+          "Floppy Horror",
+          ""
+         ],
+         [
+          "Retro Spook",
+          ""
+         ],
+         [
+          "Vintage Fear",
+          ""
+         ]
+        ],
+        "text": "",
+        "title": "Proudly on this page",
+        "video": null
+       }
+      ],
+      "slug": "home",
+      "title": "Home"
+     },
+     {
+      "heading": "Spookware Collection",
+      "intro": "Find your favorite spooky digital relics here.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "collection",
+        "text": "Browse the collection of haunted floppy disks.",
+        "title": "Haunted Disks",
+        "video": null
+       }
+      ],
+      "slug": "products",
+      "title": "Products"
+     },
+     {
+      "heading": "Get in touch",
+      "intro": "Reach out for inquiries about your Spookware order.",
+      "sections": [
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Order your spectral floppy disks now.",
+        "title": "Ordering",
+        "video": null
+       },
+       {
+        "image": null,
+        "images": [],
+        "kind": "text",
+        "text": "Delivery details are pending. Check back soon.",
+        "title": "Delivery",
+        "video": null
+       }
+      ],
+      "slug": "contact",
+      "title": "Contact"
+     }
+    ],
+    "schema": "pocketweb.site.v2",
+    "tagline": "Welcome to my website",
+    "theme": "plumdesk",
+    "title": "Spookware"
+   },
+   "has": [
+    "\"page.world\":\"hacker\""
+   ]
   }
  ]
 }
