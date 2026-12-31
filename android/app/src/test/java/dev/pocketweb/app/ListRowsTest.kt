@@ -34,6 +34,13 @@ class ListRowsTest {
         assertEquals("""[["Fine.","Marta"],["Arr!","A pirate"]]""", same.getJSONArray("rows").toString())
         assertEquals("add_section", catalog.resolve(JSONObject(call.format("What pirates say"))).getString("tool"))
     }
+    @Test fun aBlockThatIsNoListTakesNoEntries() {
+        val catalog = EditAgent.Catalog(JSONObject("""{"title":"Pub","pages":[{"slug":"home","title":"Home","heading":"Home","sections":[]}]}"""), "home", -1)
+        val entries = """"add":[{"question":"Why?","answer":"Because."}]"""
+        val text = catalog.resolve(JSONObject("""{"tool":"add_section","page":"p1","kind":"text","title":"News","text":"We are open.",$entries}"""))
+        assertEquals(setOf("tool", "page", "kind", "title", "text"), text.keys().asSequence().toSet())
+        assertThrows(IllegalArgumentException::class.java) { catalog.resolve(JSONObject("""{"tool":"add_section","page":"p1","title":"News",$entries}""")) }
+    }
     @Test fun aDayKeepsTheTimeNobodyMentioned() {
         val week = list("hours", """[["09:00","18:00","",""],["09:00","12:00","14:00","18:00"]]""")
         assertTrue(apply(week, """{"change":{"Monday":{"close":"14:00"}}}""").startsWith("""[["09:00","14:00","",""]"""))

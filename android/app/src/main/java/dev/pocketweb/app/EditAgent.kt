@@ -359,6 +359,11 @@ internal object EditAgent {
      if(ListRows.isList(kind)){
       call.put("rows",ListRows.apply(JSONObject().put("kind",kind),call))
       for(key in listOf("add","change"))call.remove(key)
+     }else{
+      // Only a list has entries. A block with its own text is complete without them.
+      val entries=listOf("add","change","rows").filter{call.has(it)}
+      require(entries.isEmpty()||call.optString("text").isNotBlank()){"Only a list has entries. Give its kind ("+ListRows.kinds()+"), or write a text instead."}
+      for(key in entries)call.remove(key)
      }
      if(call.has("position")||call.has("anchor")){
       require(!call.has("index")){"Use a position and anchor, not an index."}
