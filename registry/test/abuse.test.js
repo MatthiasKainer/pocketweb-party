@@ -104,7 +104,8 @@ new_sqlite_classes = ["PhoneLink"]
     assert.equal(JSON.parse(noor.stdout)[0].results[0].phone, '');
     assert.match(await enlist({ email: 'maya@example.com' }, '/waitlist/leave'), /You are off the list/);
     assert.match(await (await worker.fetch('/waitlist/leave')).text(), /Take me off the list/);
-    assert.match(landingText, /small group of testers/);
+    // The newest signed app, from the address that always answers with the latest release.
+    assert.match(landingText, /id="get"><a class="btn" href="https:\/\/github\.com\/MatthiasKainer\/pocketweb-party\/releases\/latest\/download\/pocketweb\.apk">/);
     assert.ok(!landingText.includes('no download') && !landingText.includes('You came from'));
     assert.match(landingText, /href="https:\/\/pocketweb\.party\/terms"/);
     assert.match(await (await worker.fetch('/terms')).text(), /scams or phishing/);
@@ -135,7 +136,7 @@ new_sqlite_classes = ["PhoneLink"]
     // Follow goes to a page that explains following and then opens the app, on the /s/ page and on the name host.
     assert.match(page, new RegExp('href="https://pocketweb\\.party/follow\\?site=' + a.id + '"[^>]*>Follow this site<'));
     const follow = await (await worker.fetch('/follow?site=' + a.id)).text();
-    assert.ok(follow.includes('href="pocketweb://follow?site=' + a.id + '"') && follow.includes('feed.xml') && follow.includes('href="https://pocketweb.party/?from=' + a.id + '#list"'));
+    assert.ok(follow.includes('href="pocketweb://follow?site=' + a.id + '"') && follow.includes('feed.xml') && follow.includes('href="https://pocketweb.party/?from=' + a.id + '#get"'));
     // What a visitor without the app can do comes first; the app link says the app asks once more. No waiting list in the frame,
     // and the header leads back to the site.
     assert.ok(follow.indexOf('Without the app') < follow.indexOf('With the PocketWeb app'));
