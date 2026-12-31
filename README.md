@@ -19,6 +19,12 @@ PocketWeb is an experimental open-source project that aims to make that as easy 
 
 ---
 
+## Install the app
+
+Android 8 or newer, 64-bit: open **[the latest release](https://github.com/MatthiasKainer/pocketweb-party/releases/latest)** on your phone, download `pocketweb.apk` and open it. It is a test version. New versions install over the old one and keep your site.
+
+Maintainers: raise `versionCode` and `versionName` in `android/app/build.gradle.kts`, push to `main`, then start the workflow **Release app**.
+
 ## What it does, in plain language
 
 | Your experience | How PocketWeb approaches it |

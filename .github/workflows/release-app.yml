@@ -1,11 +1,16 @@
 name: Release app
-# Started by hand: builds the signed bundle for Google Play and, on request, sends it to the internal test track.
+# Started by hand, from main: builds the signed app, publishes it as a GitHub release (an APK anyone can install)
+# and, on request, sends the bundle to the internal test track of Google Play.
 # Secrets: PLAY_UPLOAD_KEYSTORE (the upload key, base64), PLAY_UPLOAD_PROPERTIES (storePassword, keyAlias, keyPassword),
 # GSERVICE_JSON (push), and for sending PLAY_SERVICE_ACCOUNT_JSON (a service account with release rights in the Play Console).
-# Google accepts the very first bundle of an app only through the Play Console. Raise versionCode for every bundle.
+# Google accepts the very first bundle of an app only through the Play Console. Raise versionCode and versionName for every release.
 on:
   workflow_dispatch:
     inputs:
+      github:
+        description: 'Publish the APK as a GitHub release'
+        type: boolean
+        default: true
       send:
         description: 'Send it to the internal test track'
         type: boolean
@@ -19,7 +24,10 @@ defaults:
     shell: bash
 jobs:
   bundle:
-    name: Signed bundle
+    name: Signed app
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -34,6 +42,17 @@ jobs:
         run: |
           for s in GSERVICE_JSON PLAY_UPLOAD_KEYSTORE PLAY_UPLOAD_PROPERTIES; do test -n "${!s}" || { echo "The secret $s is missing" >&2; exit 1; }; done
           if [ "$SEND" = true ] && [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then echo "Sending needs the secret PLAY_SERVICE_ACCOUNT_JSON" >&2; exit 1; fi
+      - name: This version is new
+        id: version
+        env:
+          PUBLISH: ${{ inputs.github }}
+        run: |
+          version="$(sed -nE 's/^ *versionName = "([0-9.]+)"$/\1/p' android/app/build.gradle.kts)"
+          test -n "$version" || { echo "No versionName in android/app/build.gradle.kts" >&2; exit 1; }
+          if [ "$PUBLISH" = true ] && git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "v$version is already released. Raise versionCode and versionName in android/app/build.gradle.kts" >&2; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/android-setup
         with:
           gservice-json: ${{ secrets.GSERVICE_JSON }}
@@ -46,7 +65,7 @@ jobs:
           node --test android/tests/*.cjs
           cargo test --manifest-path mobile-core/Cargo.toml
           cd android && gradle :app:testReleaseUnitTest --no-daemon --stacktrace
-      - name: Build the signed bundle
+      - name: Build the signed bundle and APK
         env:
           KEYSTORE: ${{ secrets.PLAY_UPLOAD_KEYSTORE }}
           PROPERTIES: ${{ secrets.PLAY_UPLOAD_PROPERTIES }}
@@ -54,13 +73,24 @@ jobs:
           export POCKETWEB_UPLOAD_KEY="$RUNNER_TEMP/upload.properties"
           printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
           printf '%s\nstoreFile=%s\n' "$PROPERTIES" "$RUNNER_TEMP/upload.jks" > "$POCKETWEB_UPLOAD_KEY"
-          (cd android && gradle :app:bundleRelease --no-daemon --stacktrace)
+          (cd android && gradle :app:bundleRelease :app:assembleRelease --no-daemon --stacktrace)
           rm "$RUNNER_TEMP/upload.jks" "$POCKETWEB_UPLOAD_KEY"
           jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab | grep 'jar verified'
+          mkdir apk
+          cp android/app/build/outputs/apk/release/app-release.apk apk/pocketweb.apk
+          "$SDK/build-tools/35.0.0/apksigner" verify --print-certs apk/pocketweb.apk
+          (cd apk && sha256sum pocketweb.apk > pocketweb.apk.sha256)
       - uses: actions/upload-artifact@v4
         with:
           name: pocketweb-play-bundle
           path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketweb-apk
+          path: apk
           retention-days: 14
           compression-level: 0
           if-no-files-found: error
@@ -72,3 +102,26 @@ jobs:
           packageName: dev.pocketweb.app
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
           track: internal
+  # On its own, so that only this job may write to the repository. It never sees the signing key.
+  release:
+    name: GitHub release
+    needs: bundle
+    if: inputs.github
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketweb-apk
+          path: apk
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.bundle.outputs.version }}
+        run: |
+          (cd apk && sha256sum -c pocketweb.apk.sha256)
+          gh release create "v$VERSION" apk/pocketweb.apk apk/pocketweb.apk.sha256 \
+            --target "$GITHUB_SHA" --title "PocketWeb $VERSION" --notes-file .github/release-notes.md --generate-notes
