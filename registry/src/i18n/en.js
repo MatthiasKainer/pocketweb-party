@@ -216,6 +216,7 @@ export default {
  "shell.main":"Main",
  "shell.skip":"Skip to content",
  "shell.whoRuns":"Who runs it",
+ "shell.code":"Source code on GitHub",
  "sign.button":"Sign with the PocketWeb app",
  "sign.need":"<b>To write a note you need a PocketWeb site of your own.</b> Without one, this is what you can do:",
  "sign.onlyApp":"This button only works on a phone with the PocketWeb app. In any other browser it does nothing.",

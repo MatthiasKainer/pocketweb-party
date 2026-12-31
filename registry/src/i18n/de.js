@@ -317,6 +317,7 @@ export default {
  "shell.main":"Hauptmenü",
  "shell.skip":"Zum Inhalt springen",
  "shell.whoRuns":"Wer dahintersteckt",
+ "shell.code":"Quellcode auf GitHub",
  "sign.button":"Mit der PocketWeb-App eintragen",
  "sign.need":"<b>Für einen Eintrag brauchst du eine eigene Website mit PocketWeb.</b> Du hast noch keine? Das kannst du trotzdem tun:",
  "sign.onlyApp":"Dieser Knopf funktioniert nur auf einem Handy, auf dem PocketWeb installiert ist. In anderen Browsern passiert nichts.",
