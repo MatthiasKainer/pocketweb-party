@@ -1,6 +1,7 @@
 import {BRANDS,PROTECTED} from './protected.js';
 import {landing,hostPage,listed,leave,doc,shell} from './landing.js';
 import {words,supported,chosen} from './words.js';
+import {examples} from './examples.js';
 import {PARTY,HOME,SITE,NAMES,OPERATOR,CONTACT,RULES,configure,signedFor} from './host.js';
 import {wellKnown,move,movedOf,movedTo,claimDomain,domainOf,siteAt,hostKnown} from './hosting.js';
 const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'content-type','content-type':'application/json','cache-control':'no-store'};
@@ -478,6 +479,7 @@ export default {async fetch(request,env,ctx){
  };
 
  // The pages of the directory "near you" are made here from D1, never by a phone. Nothing is asked of any site's phone; a listing shows its title, line and a link.
+ const instead=()=>HOME===PARTY?' '+W('ex.near',{link:SITE+'examples'}):'';
  const near=async()=>{
   const fresh=now-30*86400,PAGE=50;
   // A site its owner took off the internet is left out until it is back (`offline` is kept by its phone link).
@@ -493,7 +495,7 @@ export default {async fetch(request,env,ctx){
    if(/^[A-Z]{2}$/.test(country)&&townKey(one))return new Response(null,{status:303,headers:{location:'/near/'+country+'/'+encodeURIComponent(townKey(one)),'cache-control':'no-store'}});
    // A listing counts under each of its towns: its own and those in listing_towns.
    const top=(await env.DB.prepare('SELECT country,k,MIN(town) AS town,count(*) AS n FROM (SELECT l.country AS country,l.town_key AS k,l.town AS town '+live+' UNION ALL SELECT l.country,t.town_key,t.town FROM listing_towns t JOIN listings l ON l.id=t.id WHERE l.seen>=? AND NOT EXISTS (SELECT 1 FROM blocked b WHERE b.id=l.id) AND NOT EXISTS (SELECT 1 FROM offline o WHERE o.id=l.id)) GROUP BY country,k ORDER BY n DESC,k LIMIT 30').bind(fresh,fresh).all()).results;
-   return html(W('near.title')+' · PocketWeb','<p class="tag">'+W('near.tag')+'</p><h1>'+W('near.title')+'</h1><p>'+W('near.lead')+'</p>'+form+(top.length?'<h2>'+W('near.towns')+'</h2><ul class="chips">'+top.map(t=>'<li><a href="/near/'+esc(t.country)+'/'+esc(encodeURIComponent(t.k))+'">'+esc(t.town)+', '+esc(t.country)+' ('+W.num(t.n)+')</a></li>').join('')+'</ul>':'<p>'+W('near.none')+'</p>')+'<p><small>'+W('near.owners')+' <a href="'+SITE+'terms#relay">'+W('kept.link')+'</a></small></p>');
+   return html(W('near.title')+' · PocketWeb','<p class="tag">'+W('near.tag')+'</p><h1>'+W('near.title')+'</h1><p>'+W('near.lead')+'</p>'+form+(top.length?'<h2>'+W('near.towns')+'</h2><ul class="chips">'+top.map(t=>'<li><a href="/near/'+esc(t.country)+'/'+esc(encodeURIComponent(t.k))+'">'+esc(t.town)+', '+esc(t.country)+' ('+W.num(t.n)+')</a></li>').join('')+'</ul>':'<p>'+W('near.none')+instead()+'</p>')+'<p><small>'+W('near.owners')+' <a href="'+SITE+'terms#relay">'+W('kept.link')+'</a></small></p>');
   }
   let typed='';try{typed=decodeURIComponent(parts[2]||'')}catch{}
   const country=(parts[1]||'').toUpperCase(),key=townKey(typed),cat=u.searchParams.get('c')||'';
@@ -511,7 +513,7 @@ export default {async fetch(request,env,ctx){
   // A category is kept by its English value (the listing's); its label is in the reader's language.
   const catName=c=>W('cat.'+CATEGORIES.indexOf(c));
   let body='<p class="tag">'+W('near.title')+'</p><h1>'+esc(town)+', '+esc(country)+'</h1><p class="links"><a href="/near">'+W('near.another')+'</a></p>';
-  if(!total)body+='<p>'+W('near.noneHere')+'</p>';
+  if(!total)body+='<p>'+W('near.noneHere')+instead()+'</p>';
   else{
    body+='<ul class="chips">'+counts.map(r=>'<li>'+(r.category===wanted?'<b aria-current="true">':'<a href="?c='+encodeURIComponent(r.category)+'">')+esc(catName(r.category))+' ('+W.num(r.n)+')'+(r.category===wanted?'</b>':'</a>')+'</li>').join('')+(wanted?'<li><a href="?">'+W('near.all')+'</a></li>':'')+'</ul>';
    let last='';
@@ -583,6 +585,8 @@ export default {async fetch(request,env,ctx){
   await env.DB.prepare('INSERT INTO waitlist (email,phone,device,brought_by,created) VALUES (?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET phone=excluded.phone,device=excluded.device').bind(email,digits,f.get('device')==='iphone'?'iphone':'android',from,Math.floor(Date.now()/1000)).run();
   return done();
  }
+ // The example sites are that service's own too: another relay only holds the sites of its people.
+ if(HOME===PARTY&&(request.method==='GET'||request.method==='HEAD')&&/^\/examples(\/|$)/.test(u.pathname)){const shown=examples(u.pathname,W);if(shown)return request.method==='HEAD'?new Response(null,shown):shown}
  if(request.method==='GET'&&(u.pathname==='/near'||u.pathname.startsWith('/near/')))return near();
  // The rules in the reader's language; the German version is the binding one (both say so).
  if(request.method==='GET'&&u.pathname==='/terms')return note(W('terms.title'),W('terms.body')({day:DAY_LIMIT,video:VIDEO_LIMIT,bonusDay:BONUS_DAY,bonusMaxDay:BONUS_MAX_DAY,bonusVideo:BONUS_VIDEO,bonusMaxVideo:BONUS_MAX_VIDEO,edge:W('terms.edge')}),200,'',W);

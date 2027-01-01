@@ -51,6 +51,10 @@ A site is its key: the id in `/s/<id>/` is the same at every host.
 
 Notes, knocks, hearts and listings work between sites at the same host. Following works across hosts.
 
+## Example sites
+
+`pocketweb.party/examples` shows ten invented sites, so there is something to look at and link to before a town has its own. The plans are in `tools/examples/sites.mjs`; `node tools/examples/build.mjs` turns them into pages with the app's engine and writes them, with a picture of each, to `src/examples/`. A test fails when the plans changed and the pages did not. Every page says that it is an example, the examples stay out of search engines and out of `/near`, and other relays do not have them.
+
 ## pocketweb.party
 
 The relay at **pocketweb.party** has its own file, `party.wrangler.toml`. From `registry/`:

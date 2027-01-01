@@ -54,7 +54,7 @@ test('the relay’s own pages pick ?lang, then the cookie, then Accept-Language,
 });
 
 test('the landing page and the rules speak German to a German browser, with a way back to English', async () => {
-  for (const path of ['/', '/terms', '/near', '/waitlist/leave']) {
+  for (const path of ['/', '/terms', '/near', '/waitlist/leave', '/examples']) {
     const res = await get(path, { 'accept-language': 'de-DE,de;q=0.9' }), html = await res.text();
     assert.match(html, /^<!doctype html><html lang="de">/, path);
     assert.equal(res.headers.get('vary'), 'accept-language, cookie', path);
